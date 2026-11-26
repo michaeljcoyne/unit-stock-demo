@@ -1,0 +1,14 @@
+{
+    "name": "unit-stock",
+    "version": "0.1.0",
+    "description": "Public portfolio demo: a small stock system for a made-up furniture clearance outlet where every item is a one-off unit. Next.js 16 App Router + TypeScript, Supabase Postgres with row-level security per staff role, SQL migrations tested in GitHub Actions, Vercel preview deploys, AGENTS.md.",
+    "type": "module",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js",
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}
