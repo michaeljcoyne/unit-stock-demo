@@ -1,20 +1,22 @@
 # unit-stock
 
 ## Overview
-Public portfolio demo: a small stock system for a made-up furniture clearance outlet where every item is a one-off unit. Next.js 16 App Router + TypeScript, Supabase Postgres with row-level security per staff role, SQL migrations tested in GitHub Actions, Vercel preview deploys, AGENTS.md.
+Public portfolio demo: a small stock system for a made-up furniture clearance outlet where every item is a one-off unit. Next.js 16 App Router + TypeScript, Supabase Postgres with row-level security per staff role, SQL migrations tested in GitHub Actions, Vercel preview deploys.
 
-## Stack: Node.js
-- Node.js 22, ES modules (`"type": "module"`), no TypeScript build unless a task adds one.
-- Tests use the built-in runner (`node --test`), in `test/*.test.js`.
-- Pin new dependencies in package.json and commit package-lock.json.
+**Read `AGENTS.md` first.** It holds the business rules, the stack and the working rules; this file only adds the commands and the fleet sections.
+
+## Stack: Next.js 16 + TypeScript
+- Node.js 22, ES modules (`"type": "module"`), TypeScript strict.
+- Unit tests use Vitest (`*.test.ts`, under `test/`).
+- Pin new dependencies to exact versions in package.json and commit package-lock.json.
 
 ## Commands
 ```bash
 # Smoke test (run after claiming a task, before starting)
 npm test
 
-# Tests
-npm test
+# Full check, as CI runs it
+npm ci && npm run typecheck && npm run lint && npm test && npm run build
 ```
 
 ## Worker host toolchain
