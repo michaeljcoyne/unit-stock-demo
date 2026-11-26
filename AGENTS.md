@@ -1,0 +1,84 @@
+# AGENTS.md
+
+Instructions for anyone, human or AI agent, changing this repository. Keep this file true: if you
+change a rule below, change it here in the same pull request.
+
+## What this is
+
+A stock system for **Millbrook Furniture Outlet**, a fictional furniture clearance retailer with two
+stores (Millbrook, Eastgate) and one warehouse (Riverside Warehouse). It is a public portfolio
+piece: every company, person and email in code, data, commits and docs is invented. Never add a
+real one.
+
+## Business rules
+
+- **Every item is a one-off unit.** There are no quantities: each unit has its own SKU, title,
+  category, condition, cost, price, site, status and history. Receiving three identical chairs
+  means three units.
+- **Unit status** is one of `in_stock`, `reserved`, `sold`, `written_off`, and only moves through
+  the stock actions (receive, move, reprice, reserve, release, sell, write off). Each action checks
+  the current status first.
+- **Every change is recorded** in an append-only history (who, when, what changed). History rows
+  are never updated or deleted.
+- **Money is integer pence everywhere**: `integer`/`bigint` in Postgres, a `number` of pence in
+  TypeScript. Never floats, never pounds in the database. Format to pounds only at display time.
+- **Staff roles:**
+  - **manager**: everything at all sites; sees cost and margin; can reprice and write off.
+  - **sales**: units at their own site only; cannot see cost; can reserve, release and sell.
+  - **warehouse**: all sites; can receive and move units; cannot sell or reprice.
+
+## Stack
+
+- **Next.js 16** App Router, **React 19**, **TypeScript** (strict). Screens are server components;
+  writes are server actions. There is no separate API server.
+- **Supabase**: Postgres and Auth. Clients come from `@supabase/ssr`:
+  `lib/supabase/server.ts` for server components and actions (per request, cookie session) and
+  `lib/supabase/client.ts` for client components. Public settings are validated by `lib/env.ts`.
+- **Zod** for validating input at the edges (forms, env).
+- **Tailwind CSS v4** for styling, once the design is approved.
+- **Vitest** for unit tests, **ESLint** (flat config, `eslint-config-next`) for linting.
+- **Vercel** for hosting and per-PR preview deploys; **GitHub Actions** for CI.
+
+## Working rules
+
+- **Schema changes only through migrations.** Add a new SQL file in `supabase/migrations/`; never
+  edit an applied one and never change the database by hand.
+- **Row-level security is the authorisation.** Every table has RLS on, and what a role may see or do
+  is decided by Postgres policies and privileges, not by hiding buttons. App code uses the anon key
+  and the signed-in user's session only; the service-role key is never used at request time and is
+  never in the app's environment.
+- **No docker on the fleet.** Never run `supabase start`. Database tests run in-process or against
+  the Postgres service in GitHub Actions.
+- **Small pull requests**, one concern each, with clear commit messages. CI must be green.
+- **Test on the preview.** Check a change on its Vercel preview deploy before asking for review.
+- **No design invention.** UI follows the owner-approved design in `docs/design/` once it exists.
+
+## Commands
+
+```bash
+npm ci              # install exactly what package-lock.json pins
+npm run dev         # local dev server
+npm run typecheck   # generate route types, then tsc --noEmit
+npm run lint        # ESLint
+npm test            # Vitest, once
+npm run build       # production build
+```
+
+CI (`.github/workflows/ci.yml`) runs install, typecheck, lint, test and build on every pull request
+and on pushes to `main` and `dev/**`.
+
+## Environment
+
+Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`. Both are public by design. Never commit `.env*` files other than
+`.env.example`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
