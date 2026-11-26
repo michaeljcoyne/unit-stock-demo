@@ -46,7 +46,10 @@ real one.
 - **Row-level security is the authorisation.** Every table has RLS on, and what a role may see or do
   is decided by Postgres policies and privileges, not by hiding buttons. App code uses the anon key
   and the signed-in user's session only; the service-role key is never used at request time and is
-  never in the app's environment.
+  never in the app's environment. Units change only through the stock functions (`receive_unit`,
+  `move_unit`, ...), whose errors carry stable codes `US001`-`US005`; `cost_pence` is not readable
+  from `units` (read `unit_costs`), and history is read from `unit_history`
+  (`docs/decisions/0003-rls-is-the-authorisation-layer.md`).
 - **No docker on the fleet.** Never run `supabase start`. Database tests run in-process or against
   the Postgres service in GitHub Actions.
 - **Small pull requests**, one concern each, with clear commit messages. CI must be green.
@@ -60,12 +63,14 @@ npm ci              # install exactly what package-lock.json pins
 npm run dev         # local dev server
 npm run typecheck   # generate route types, then tsc --noEmit
 npm run lint        # ESLint
-npm test            # Vitest, once
+npm test            # Vitest, once (database tests run in-process on PGlite)
+npm run test:db     # database tests only; set TEST_DATABASE_URL to run them on a real Postgres
 npm run build       # production build
 ```
 
 CI (`.github/workflows/ci.yml`) runs install, typecheck, lint, test and build on every pull request
-and on pushes to `main` and `dev/**`.
+and on pushes to `main` and `dev/**`, and a `db` job that applies the migrations to a Postgres 17
+service and runs the database tests against it.
 
 ## Environment
 
