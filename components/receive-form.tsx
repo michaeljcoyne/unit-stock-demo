@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, startTransition } from "react";
 import Link from "next/link";
 import { receiveUnit, type ReceiveState } from "@/app/(app)/stock/receive/actions";
 import { formatPenceShort, marginSummary, parsePounds } from "@/lib/money";
@@ -92,9 +92,17 @@ export function ReceiveForm({ sites, defaultSiteId }: { sites: SiteOption[]; def
   const [cost, setCost] = useState("");
   const [price, setPrice] = useState("");
 
+  // A function `action` on <form> makes React reset the uncontrolled fields once it returns, even when it
+  // returns an error. Submitting by hand keeps what was typed, so a refusal can be fixed and sent again.
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    startTransition(() => action(data));
+  }
+
   return (
     <div className="grid items-start gap-5 wide:grid-cols-[1.38fr_1fr]">
-      <form action={action} className="flex flex-col gap-5 rounded-lg border border-line bg-surface p-5 wide:p-6">
+      <form onSubmit={submit} className="flex flex-col gap-5 rounded-lg border border-line bg-surface p-5 wide:p-6">
         <Field label="Title" htmlFor="title">
           <input
             id="title"
@@ -106,7 +114,7 @@ export function ReceiveForm({ sites, defaultSiteId }: { sites: SiteOption[]; def
             className={controlClass}
           />
         </Field>
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid gap-5 wide:grid-cols-2">
           <Field label="Category" htmlFor="category">
             <select id="category" name="category" defaultValue={UNIT_CATEGORIES[0]} className={controlClass}>
               {UNIT_CATEGORIES.map((category) => (
@@ -126,7 +134,7 @@ export function ReceiveForm({ sites, defaultSiteId }: { sites: SiteOption[]; def
             </select>
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid gap-5 wide:grid-cols-2">
           <Field label="Cost" htmlFor="cost">
             <MoneyInput id="cost" name="cost" value={cost} onChange={setCost} />
           </Field>

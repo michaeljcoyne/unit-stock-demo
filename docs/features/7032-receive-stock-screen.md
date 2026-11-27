@@ -10,6 +10,8 @@ item) see "Sales can't book in stock. Ask a manager or the warehouse team." inst
 Attached to the task: 1280 light filled, 1280 dark with price below cost, 375 dark empty. They show
 the form component on a scratch page, because there is no Supabase on the fleet host to sign in to;
 the sign-in redirect, role check and database call are covered by tests.
+Rework: `receive-error-keeps-values-1280.png` and `-375.png` show a refused submit (cost only) with title,
+category, condition, site and cost kept and the red line shown; the 375 one also shows the stacked fields.
 
 ## Files Changed
 - `lib/validation/receive.ts`, `lib/validation/receive.test.ts`: zod schema over the form's text
