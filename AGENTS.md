@@ -65,12 +65,18 @@ npm run typecheck   # generate route types, then tsc --noEmit
 npm run lint        # ESLint
 npm test            # Vitest, once (database tests run in-process on PGlite)
 npm run test:db     # database tests only; set TEST_DATABASE_URL to run them on a real Postgres
+npm run migrate     # apply supabase/migrations to SUPABASE_DB_URL (CI does this on merge to main)
 npm run build       # production build
 ```
 
 CI (`.github/workflows/ci.yml`) runs install, typecheck, lint, test and build on every pull request
 and on pushes to `main` and `dev/**`, and a `db` job that applies the migrations to a Postgres 17
 service and runs the database tests against it.
+
+`.github/workflows/migrate.yml` applies the migrations to the hosted Supabase database on every
+push to `main`, with `scripts/migrate.mjs` and the `SUPABASE_DB_URL` secret. Applied migration
+files are checksummed: editing one makes that run fail. Hosting setup and what each variable is
+for are in `docs/hosting.md`.
 
 ## Environment
 

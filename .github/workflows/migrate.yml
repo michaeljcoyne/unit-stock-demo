@@ -1,0 +1,40 @@
+name: Migrate
+
+# Applies supabase/migrations to the hosted Supabase database whenever main changes. The script
+# is idempotent, so a push with no new migration is a quick no-op. It exits non-zero on any
+# failure, which fails this run and shows up as a red check on the commit.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time and never cancelled halfway: a cancelled run could stop between two files.
+concurrency:
+  group: migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Apply migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Apply migrations
+        run: node scripts/migrate.mjs
