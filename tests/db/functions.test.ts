@@ -76,7 +76,7 @@ describe("state machine", () => {
   it("walks a unit through reserve, release, reserve and sell", async () => {
     const sku = (
       await asManager<{ sku: string }>(
-        "select public.receive_unit('Walnut sideboard', 'Storage', 'graded', 30000, 59900, $1) as sku",
+        "select public.receive_unit('Walnut sideboard', 'Storage', 'graded_b', 30000, 59900, $1) as sku",
         [sites.riverside],
       )
     ).rows[0]!.sku;
@@ -166,6 +166,23 @@ describe("receive_unit", () => {
       asManager("select public.receive_unit($1, $2, $3, $4, $5, $6)", [...args, sites.millbrook]),
     ).rejects.toMatchObject({ code: INVALID_INPUT, detail });
     expect((await t.db.query<{ n: number }>("select count(*)::int as n from public.units")).rows).toEqual(before.rows);
+  });
+
+  it.each(["new", "ex_display", "graded_b", "graded_c"])("receives a unit in condition %s", async (condition) => {
+    const res = await asManager<{ sku: string }>(
+      "select public.receive_unit('Stool', 'Seating', $1, 100, 200, $2) as sku",
+      [condition, sites.millbrook],
+    );
+    const row = await t.db.query<{ condition: string }>("select condition from public.units where sku = $1", [
+      res.rows[0]!.sku,
+    ]);
+    expect(row.rows[0]!.condition).toBe(condition);
+  });
+
+  it("refuses the retired condition graded as invalid_input", async () => {
+    await expect(
+      asManager("select public.receive_unit('Stool', 'Seating', 'graded', 100, 200, $1)", [sites.millbrook]),
+    ).rejects.toMatchObject({ code: INVALID_INPUT, detail: "units_condition_valid" });
   });
 
   it("refuses an unknown site", async () => {

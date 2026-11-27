@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createTestDb, DB_SETUP_TIMEOUT_MS, type TestDb } from "./harness";
+import { readFile } from "node:fs/promises";
+import { createTestDb, DB_SETUP_TIMEOUT_MS, migrationFiles, type TestDb } from "./harness";
 
 let t: TestDb;
 let siteId: number;
@@ -113,6 +114,40 @@ describe("units constraints", () => {
     await expect(
       t.db.query("update public.units set status = 'archived' where id = $1", [unit.id]),
     ).rejects.toThrow(/units_status_valid/);
+  });
+
+  it.each(["new", "ex_display", "graded_b", "graded_c"])("accepts the condition %s", async (condition) => {
+    await expect(insertUnit({ condition })).resolves.toMatchObject({ status: "in_stock" });
+  });
+
+  it.each(["graded", "Graded B", "graded_a", ""])("rejects the condition %j", async (condition) => {
+    await expect(insertUnit({ condition })).rejects.toThrow(/units_condition_valid/);
+  });
+
+  it("converts existing graded units to graded_b when the conditions migration runs", async () => {
+    const migration = (await migrationFiles()).find((path) => path.endsWith("_unit_conditions.sql"))!;
+    const rollback = new Error("rollback");
+    const seen: Record<string, unknown>[] = [];
+    // Put the table back in its pre-migration shape inside a transaction, run the migration file
+    // again, and roll everything back so other tests see the real schema. The old constraint is
+    // "not valid" because earlier tests left graded_b rows behind.
+    await expect(
+      t.db.transaction(async (tx) => {
+        await tx.exec(`
+          alter table public.units drop constraint units_condition_valid;
+          alter table public.units add constraint units_condition_valid
+            check (condition in ('new', 'ex_display', 'graded')) not valid;
+        `);
+        await tx.query(
+          "insert into public.units (title, category, condition, cost_pence, price_pence, site_id) values ('Old graded', 'Tables', 'graded', 1, 2, $1)",
+          [siteId],
+        );
+        await tx.exec(await readFile(migration, "utf8"));
+        seen.push(...(await tx.query("select condition from public.units where title = 'Old graded'")).rows);
+        throw rollback;
+      }),
+    ).rejects.toBe(rollback);
+    expect(seen).toEqual([{ condition: "graded_b" }]);
   });
 
   it("rejects an unknown site", async () => {
