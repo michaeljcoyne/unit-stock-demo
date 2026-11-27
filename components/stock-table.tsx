@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/status-pill";
 import { formatPenceShort, marginPence, marginPercent } from "@/lib/money";
-import { CONDITION_LABELS, type UnitCondition, type UnitRow } from "@/lib/queries/units";
-
-function conditionLabel(condition: string): string {
-  return condition in CONDITION_LABELS ? CONDITION_LABELS[condition as UnitCondition] : condition;
-}
+import { conditionLabel, type UnitRow } from "@/lib/queries/units";
 
 function marginText(row: UnitRow): string | null {
   if (row.costPence === null) return null;
