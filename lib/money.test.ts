@@ -5,6 +5,7 @@ import {
   MAX_PENCE,
   marginPence,
   marginPercent,
+  marginSummary,
   parsePounds,
 } from "@/lib/money";
 
@@ -104,5 +105,20 @@ describe("margin", () => {
 
   it("has no percentage for a free unit", () => {
     expect(marginPercent(0, 0)).toBeNull();
+  });
+});
+
+describe("marginSummary", () => {
+  it("gives the amount, percent of price and multiple of cost", () => {
+    expect(marginSummary(32900, 14500)).toEqual({ marginPence: 18400, percentOfPrice: "55.9", multipleOfCost: "2.27" });
+  });
+
+  it("goes negative when the price is below cost", () => {
+    expect(marginSummary(15000, 20000)).toEqual({ marginPence: -5000, percentOfPrice: "-33.3", multipleOfCost: "0.75" });
+  });
+
+  it("leaves out what cannot be divided", () => {
+    expect(marginSummary(0, 5000)).toMatchObject({ percentOfPrice: null, multipleOfCost: "0.00" });
+    expect(marginSummary(5000, 0)).toMatchObject({ percentOfPrice: "100.0", multipleOfCost: null });
   });
 });
