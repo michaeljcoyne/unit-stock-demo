@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     // Fleet tooling installed by DevFleet, not part of the app.
     ".claude/**",
     "coverage/**",
+    // The owner's design export, kept verbatim as reference (generated runtime included).
+    "docs/design/source/**",
   ]),
 ]);
 

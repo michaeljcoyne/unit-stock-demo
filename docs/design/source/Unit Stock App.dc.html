@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0} *{box-sizing:border-box} a{color:oklch(0.48 0.12 255)} a:hover{color:oklch(0.40 0.12 255)}</style>
+</helmet>
+<div ref="{{ rootRef }}" style="--bg:#F6F5F2; --surface:#FFFFFF; --sunken:#F0EEE9; --ink:#1D1C1A; --ink2:#5F5C56; --ink3:#6F6B64; --line:#E6E3DC; --line2:#D5D1C8; --accent:oklch(0.48 0.12 255); --accentInk:#FFFFFF; --accentSoft:oklch(0.94 0.025 255); --okBg:oklch(0.95 0.035 150); --okFg:oklch(0.42 0.09 150); --resBg:oklch(0.95 0.045 80); --resFg:oklch(0.46 0.09 65); --soldBg:#ECEAE5; --soldFg:#55524C; --offBg:oklch(0.95 0.03 25); --offFg:oklch(0.48 0.13 25); --neg:oklch(0.52 0.15 25); --negInk:#FFFFFF; color-scheme:light; font-family:'Hanken Grotesk', Helvetica, Arial, sans-serif; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased">
+<div style="{{ themeVars }}">
+<div style="flex:1; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.45">
+
+<sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; justify-content:flex-end; padding:16px 20px 0"><button onClick="{{ toggleTheme }}" title="{{ themeTitle }}" aria-label="{{ themeTitle }}" style="height:32px; padding:0 10px; display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink2); font:inherit; font-size:12px; font-weight:500; cursor:pointer" style-hover="color:var(--ink); background:var(--sunken)"><span style="width:12px; height:12px; border-radius:999px; border:1.5px solid currentColor; background:linear-gradient(90deg, currentColor 50%, transparent 50%)"></span>{{ themeLabel }}</button></div>
+<div style="flex:1; display:flex; align-items:center; justify-content:center; padding:24px 20px 56px">
+  <div style="width:100%; max-width:380px; display:flex; flex-direction:column; gap:28px">
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="width:14px; height:14px; border-radius:4px; background:var(--accent)"></span><span style="font-weight:700; font-size:16px; letter-spacing:-0.01em">Unit Stock</span></div>
+      <h1 style="margin:20px 0 0; font-size:28px; font-weight:600; letter-spacing:-0.02em; line-height:1.15">Sign in</h1>
+      <p style="margin:0; color:var(--ink2)">Millbrook Furniture Outlet, staff only</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px">
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Username</span><input value="{{ user }}" onChange="{{ setUser }}" placeholder="e.g. dana.okafor" style="height:44px; padding:0 12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; outline:none; width:100%" style-focus="border-color:var(--accent); box-shadow:0 0 0 3px var(--accentSoft)"></label>
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Password</span><input type="password" value="{{ pass }}" onChange="{{ setPass }}" style="height:44px; padding:0 12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; outline:none; width:100%" style-focus="border-color:var(--accent); box-shadow:0 0 0 3px var(--accentSoft)"></label>
+      <button onClick="{{ signIn }}" style="height:44px; margin-top:4px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer" style-hover="filter:brightness(1.08)">Sign in</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px; color:var(--ink3); font-size:12px"><span style="flex:1; height:1px; background:var(--line)"></span>or explore with sample data<span style="flex:1; height:1px; background:var(--line)"></span></div>
+    <div style="display:flex; flex-direction:column; gap:8px">
+      <button onClick="{{ demoManager }}" style="min-height:48px; padding:0 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer; text-align:left" style-hover="background:var(--sunken)"><span>Try the demo as Manager</span><span style="font-size:12px; color:var(--ink3); font-weight:400">All sites, cost and margin</span></button>
+      <button onClick="{{ demoSales }}" style="min-height:48px; padding:0 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer; text-align:left" style-hover="background:var(--sunken)"><span>Try the demo as Sales</span><span style="font-size:12px; color:var(--ink3); font-weight:400">Millbrook store</span></button>
+      <button onClick="{{ demoWarehouse }}" style="min-height:48px; padding:0 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer; text-align:left" style-hover="background:var(--sunken)"><span>Try the demo as Warehouse</span><span style="font-size:12px; color:var(--ink3); font-weight:400">Receive and move</span></button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showHeader }}" hint-placeholder-val="{{ false }}">
+<header style="background:var(--surface); border-bottom:1px solid var(--line)">
+  <div style="max-width:1200px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:8px 20px; min-height:60px; flex-wrap:wrap">
+    <div style="display:flex; align-items:center; gap:10px; flex-shrink:0; white-space:nowrap; margin-right:auto"><span style="width:12px; height:12px; border-radius:3px; background:var(--accent)"></span><span style="font-weight:700; font-size:15px; letter-spacing:-0.01em">Unit Stock</span><sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="color:var(--ink3); font-size:13px; padding-left:10px; border-left:1px solid var(--line)">Millbrook Furniture Outlet</span></sc-if></div>
+    <nav style="{{ navStyle }}">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="2"><button onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</button></sc-for>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px; flex-shrink:0">
+      <button onClick="{{ toggleTheme }}" title="{{ themeTitle }}" aria-label="{{ themeTitle }}" style="height:32px; padding:0 10px; display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--ink2); font:inherit; font-size:12px; font-weight:500; cursor:pointer" style-hover="color:var(--ink); background:var(--sunken)"><span style="width:12px; height:12px; border-radius:999px; border:1.5px solid currentColor; background:linear-gradient(90deg, currentColor 50%, transparent 50%)"></span><sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">{{ themeLabel }}</sc-if></button>
+      <button onClick="{{ signOut }}" title="Sign out" style="display:flex; align-items:center; gap:10px; padding:0; border:none; background:transparent; color:inherit; font:inherit; cursor:pointer; text-align:right">
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; line-height:1.2"><span style="font-size:13px; font-weight:500">{{ me.name }}</span><span style="font-size:12px; color:var(--ink3)">{{ me.role }} · {{ me.scope }}</span></span></sc-if>
+        <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; color:var(--ink3)">{{ me.role }}</span></sc-if>
+        <span style="width:32px; height:32px; border-radius:999px; background:var(--sunken); color:var(--ink2); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600">{{ me.initials }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:1200px; width:100%; margin:0 auto; padding:28px 20px 64px; display:flex; flex-direction:column; gap:20px">
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap">
+    <div style="display:flex; flex-direction:column; gap:4px"><h1 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em; line-height:1.15">Stock</h1><span style="color:var(--ink2)">{{ countLabel }}</span></div>
+    <sc-if value="{{ canReceive }}" hint-placeholder-val="{{ true }}"><button onClick="{{ goReceive }}" style="height:44px; padding:0 18px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer" style-hover="filter:brightness(1.08)">Receive stock</button></sc-if>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap">
+    <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search by SKU, item or category" style="flex:2 1 260px; height:44px; padding:0 12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; outline:none; min-width:0" style-focus="border-color:var(--accent); box-shadow:0 0 0 3px var(--accentSoft)">
+    <select value="{{ fSite }}" onChange="{{ setSite }}" disabled="{{ siteLocked }}" style="flex:1 1 140px; height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; min-width:0"><sc-for list="{{ siteOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+    <select value="{{ fStatus }}" onChange="{{ setStatus }}" style="flex:1 1 140px; height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; min-width:0"><sc-for list="{{ statusOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+    <select value="{{ fCat }}" onChange="{{ setCat }}" style="flex:1 1 140px; height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; min-width:0"><sc-for list="{{ catOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+    <select value="{{ fCond }}" onChange="{{ setCond }}" style="flex:1 1 140px; height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; min-width:0"><sc-for list="{{ condOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+  </div>
+
+  <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+  <div style="border:1px dashed var(--line2); border-radius:12px; padding:64px 24px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center">
+    <span style="width:40px; height:40px; border-radius:999px; border:1.5px solid var(--line2); margin-bottom:8px"></span>
+    <h2 style="margin:0; font-size:16px; font-weight:600">No units match</h2>
+    <p style="margin:0; color:var(--ink2); max-width:340px; text-wrap:pretty">{{ emptyText }}</p>
+    <button onClick="{{ clearFilters }}" style="margin-top:12px; height:40px; padding:0 16px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Clear search and filters</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ showTable }}" hint-placeholder-val="{{ false }}">
+  <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden">
+    <div style="display:flex; align-items:center; gap:16px; padding:0 20px; height:44px; border-bottom:1px solid var(--line); font-size:12px; font-weight:500; color:var(--ink3)">
+      <span style="width:110px">SKU</span><span style="flex:1; min-width:0">Item</span><span style="width:104px">Condition</span><span style="width:92px">Site</span><span style="width:84px; text-align:right">Price</span>
+      <sc-if value="{{ isManager }}" hint-placeholder-val="{{ true }}"><span style="width:72px; text-align:right">Cost</span><span style="width:104px; text-align:right">Margin</span></sc-if>
+      <span style="width:112px; padding-left:8px">Status</span>
+    </div>
+    <sc-for list="{{ rows }}" as="u" hint-placeholder-count="6">
+    <div onClick="{{ u.open }}" style="display:flex; align-items:center; gap:16px; padding:0 20px; height:56px; border-bottom:1px solid var(--line); cursor:pointer" style-hover="background:var(--sunken)">
+      <span style="width:110px; font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--ink2)">{{ u.sku }}</span>
+      <span style="flex:1; min-width:0; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ u.title }}</span>
+      <span style="width:104px; color:var(--ink2)">{{ u.cond }}</span>
+      <span style="width:92px; color:var(--ink2)">{{ u.site }}</span>
+      <span style="width:84px; text-align:right; font-weight:500">{{ u.priceF }}</span>
+      <sc-if value="{{ isManager }}" hint-placeholder-val="{{ true }}"><span style="width:72px; text-align:right; color:var(--ink2)">{{ u.costF }}</span><span style="width:104px; text-align:right; display:flex; justify-content:flex-end; gap:8px"><span>{{ u.marginF }}</span><span style="color:var(--ink3); width:34px">{{ u.pctF }}</span></span></sc-if>
+      <span style="width:112px; padding-left:8px"><span style="{{ u.pill }}"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>{{ u.status }}</span></span>
+    </div>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex; flex-direction:column; gap:8px">
+    <sc-for list="{{ rows }}" as="u" hint-placeholder-count="4">
+    <div onClick="{{ u.open }}" style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; cursor:pointer" style-active="background:var(--sunken)">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+        <div style="display:flex; flex-direction:column; gap:2px; min-width:0"><span style="font-weight:600; font-size:15px; line-height:1.3">{{ u.title }}</span><span style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink3)">{{ u.sku }}</span></div>
+        <span style="{{ u.pill }}"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>{{ u.status }}</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px">
+        <span style="color:var(--ink2); font-size:13px">{{ u.cond }} · {{ u.site }}</span>
+        <span style="font-weight:600; font-size:16px">{{ u.priceF }}</span>
+      </div>
+      <sc-if value="{{ isManager }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; justify-content:space-between; gap:12px; padding-top:10px; border-top:1px solid var(--line); font-size:13px; color:var(--ink2)"><span>Cost {{ u.costF }}</span><span>Margin {{ u.marginF }} · {{ u.pctF }}</span></div>
+      </sc-if>
+    </div>
+    </sc-for>
+  </div>
+  </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:1200px; width:100%; margin:0 auto; padding:20px 20px 64px; display:flex; flex-direction:column; gap:24px">
+  <button onClick="{{ goStock }}" style="align-self:flex-start; height:36px; padding:0 10px 0 6px; margin-left:-6px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken); color:var(--ink)">← Stock</button>
+  <div style="display:flex; flex-direction:column; gap:8px">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap"><span style="font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--ink2)">{{ unit.sku }}</span><span style="{{ unit.pill }}"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>{{ unit.status }}</span></div>
+    <h1 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em; line-height:1.15; text-wrap:pretty">{{ unit.title }}</h1>
+  </div>
+  <div style="display:flex; gap:40px; flex-wrap:wrap; align-items:flex-start">
+    <div style="flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:24px">
+      <div style="aspect-ratio:4/3; border-radius:12px; border:1px solid var(--line); background:repeating-linear-gradient(135deg, var(--sunken) 0 10px, var(--surface) 10px 20px); display:flex; align-items:center; justify-content:center"><span style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink3); background:var(--surface); padding:4px 8px; border-radius:4px">unit photo</span></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:20px 24px">
+        <sc-for list="{{ facts }}" as="f" hint-placeholder-count="5"><div style="display:flex; flex-direction:column; gap:2px"><span style="font-size:12px; color:var(--ink3)">{{ f.k }}</span><span style="font-weight:500">{{ f.v }}</span></div></sc-for>
+      </div>
+    </div>
+    <div style="flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:28px">
+      <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:16px">
+        <div style="display:flex; flex-direction:column; gap:2px"><span style="font-size:12px; color:var(--ink3)">Price</span><span style="font-size:36px; font-weight:600; letter-spacing:-0.02em; line-height:1.1">{{ unit.priceF }}</span></div>
+        <sc-if value="{{ isManager }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; gap:32px; padding-top:16px; border-top:1px solid var(--line)">
+          <div style="display:flex; flex-direction:column; gap:2px"><span style="font-size:12px; color:var(--ink3)">Cost</span><span style="font-weight:500; font-size:16px">{{ unit.costF }}</span></div>
+          <div style="display:flex; flex-direction:column; gap:2px"><span style="font-size:12px; color:var(--ink3)">Margin</span><span style="font-weight:500; font-size:16px">{{ unit.marginF }} <span style="color:var(--ink3); font-weight:400">{{ unit.pctF }}</span></span></div>
+        </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Actions</h2>
+        <sc-if value="{{ hasActions }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <sc-if value="{{ act.reserve }}" hint-placeholder-val="{{ false }}"><button onClick="{{ doReserve }}" style="flex:1 1 auto; height:44px; padding:0 18px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer" style-hover="filter:brightness(1.08)">Reserve</button></sc-if>
+          <sc-if value="{{ act.release }}" hint-placeholder-val="{{ false }}"><button onClick="{{ doRelease }}" style="flex:1 1 auto; height:44px; padding:0 16px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Release reservation</button></sc-if>
+          <sc-if value="{{ act.sell }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSell }}" style="flex:1 1 auto; height:44px; padding:0 18px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Sell</button></sc-if>
+          <sc-if value="{{ act.move }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openMove }}" style="flex:1 1 auto; height:44px; padding:0 18px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Move</button></sc-if>
+          <sc-if value="{{ act.reprice }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openReprice }}" style="flex:1 1 auto; height:44px; padding:0 18px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Reprice</button></sc-if>
+          <sc-if value="{{ act.writeoff }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openWriteOff }}" style="flex:1 1 auto; height:44px; padding:0 18px; border:1px solid var(--line2); border-radius:8px; background:transparent; color:var(--neg); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--offBg)">Write off</button></sc-if>
+        </div>
+        </sc-if>
+        <sc-if value="{{ hasActionNote }}" hint-placeholder-val="{{ false }}"><p style="margin:0; color:var(--ink2); font-size:13px; text-wrap:pretty">{{ actionNote }}</p></sc-if>
+
+        <sc-if value="{{ panelSell }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--line2); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; background:var(--surface)">
+          <span style="font-weight:600">Sell this unit for {{ unit.priceF }}?</span>
+          <span style="color:var(--ink2); font-size:13px">It will be marked Sold and removed from available stock.</span>
+          <div style="display:flex; gap:8px"><button onClick="{{ confirmSell }}" style="height:40px; padding:0 16px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer">Confirm sale</button><button onClick="{{ closePanel }}" style="height:40px; padding:0 14px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Cancel</button></div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ panelMove }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--line2); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; background:var(--surface)">
+          <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Move from {{ unit.site }} to</span><select value="{{ moveTo }}" onChange="{{ setMoveTo }}" style="height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit"><sc-for list="{{ moveOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+          <div style="display:flex; gap:8px"><button onClick="{{ confirmMove }}" style="height:40px; padding:0 16px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer">Confirm move</button><button onClick="{{ closePanel }}" style="height:40px; padding:0 14px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Cancel</button></div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ panelReprice }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--line2); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; background:var(--surface)">
+          <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">New price</span><span style="display:flex; align-items:center; height:44px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); padding-left:12px"><span style="color:var(--ink3)">£</span><input value="{{ newPrice }}" onChange="{{ setNewPrice }}" inputMode="decimal" style="flex:1; height:100%; border:none; background:transparent; color:var(--ink); font:inherit; padding:0 12px 0 6px; outline:none; min-width:0"></span></label>
+          <span style="color:var(--ink2); font-size:13px">{{ repriceHint }}</span>
+          <div style="display:flex; gap:8px"><button onClick="{{ confirmReprice }}" style="height:40px; padding:0 16px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer">Save price</button><button onClick="{{ closePanel }}" style="height:40px; padding:0 14px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Cancel</button></div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ panelWriteOff }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--line2); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; background:var(--surface)">
+          <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Reason</span><select value="{{ woReason }}" onChange="{{ setWoReason }}" style="height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit"><sc-for list="{{ woOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+          <span style="color:var(--ink2); font-size:13px">{{ writeOffHint }}</span>
+          <div style="display:flex; gap:8px"><button onClick="{{ confirmWriteOff }}" style="height:40px; padding:0 16px; border:none; border-radius:8px; background:var(--neg); color:var(--negInk); font:inherit; font-weight:600; cursor:pointer">Write off unit</button><button onClick="{{ closePanel }}" style="height:40px; padding:0 14px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Cancel</button></div>
+        </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">History</h2>
+        <div style="display:flex; flex-direction:column">
+          <sc-for list="{{ timeline }}" as="h" hint-placeholder-count="4">
+          <div style="display:flex; gap:14px">
+            <div style="display:flex; flex-direction:column; align-items:center; width:10px; padding-top:6px"><span style="width:9px; height:9px; border-radius:999px; border:2px solid var(--accent); background:var(--surface); flex-shrink:0"></span><sc-if value="{{ h.notLast }}" hint-placeholder-val="{{ true }}"><span style="flex:1; width:1px; background:var(--line2); margin-top:4px"></span></sc-if></div>
+            <div style="display:flex; flex-direction:column; gap:2px; padding-bottom:20px; min-width:0">
+              <span style="font-weight:500">{{ h.what }}</span>
+              <sc-if value="{{ h.hasNote }}" hint-placeholder-val="{{ false }}"><span style="color:var(--ink2); font-size:13px">{{ h.note }}</span></sc-if>
+              <span style="color:var(--ink3); font-size:12px">{{ h.who }} · {{ h.when }}</span>
+            </div>
+          </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isReceive }}" hint-placeholder-val="{{ false }}">
+<main style="max-width:1200px; width:100%; margin:0 auto; padding:28px 20px 64px; display:flex; flex-direction:column; gap:24px">
+  <div style="display:flex; flex-direction:column; gap:4px"><h1 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em; line-height:1.15">Receive stock</h1><span style="color:var(--ink2)">Book in one unit. It gets its own SKU when saved.</span></div>
+  <sc-if value="{{ receiveBlocked }}" hint-placeholder-val="{{ false }}"><p style="margin:0; color:var(--ink2)">Sales can't book in stock. Ask a manager or the warehouse team.</p></sc-if>
+  <sc-if value="{{ receiveOpen }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex; gap:32px; flex-wrap:wrap; align-items:flex-start">
+    <div style="flex:1 1 460px; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px; display:flex; flex-direction:column; gap:18px">
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Title</span><input value="{{ form.title }}" onChange="{{ fTitle }}" placeholder="e.g. Walnut sideboard, 4-door" style="height:44px; padding:0 12px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; outline:none; width:100%" style-focus="border-color:var(--accent); box-shadow:0 0 0 3px var(--accentSoft)"></label>
+      <div style="display:flex; gap:16px; flex-wrap:wrap">
+        <label style="flex:1 1 180px; display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Category</span><select value="{{ form.cat }}" onChange="{{ fCat }}" style="height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit"><sc-for list="{{ cats }}" as="o" hint-placeholder-count="1"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+        <label style="flex:1 1 180px; display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Condition</span><select value="{{ form.cond }}" onChange="{{ fCond }}" style="height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit"><sc-for list="{{ conds }}" as="o" hint-placeholder-count="1"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap">
+        <label style="flex:1 1 180px; display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Cost</span><span style="display:flex; align-items:center; height:44px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); padding-left:12px"><span style="color:var(--ink3)">£</span><input value="{{ form.cost }}" onChange="{{ fCost }}" inputMode="decimal" placeholder="0" style="flex:1; height:100%; border:none; background:transparent; color:var(--ink); font:inherit; padding:0 12px 0 6px; outline:none; min-width:0"></span></label>
+        <label style="flex:1 1 180px; display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Price</span><span style="display:flex; align-items:center; height:44px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); padding-left:12px"><span style="color:var(--ink3)">£</span><input value="{{ form.price }}" onChange="{{ fPrice }}" inputMode="decimal" placeholder="0" style="flex:1; height:100%; border:none; background:transparent; color:var(--ink); font:inherit; padding:0 12px 0 6px; outline:none; min-width:0"></span></label>
+      </div>
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Site</span><select value="{{ form.site }}" onChange="{{ fSite }}" style="height:44px; padding:0 10px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit"><sc-for list="{{ sites }}" as="o" hint-placeholder-count="1"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+      <sc-if value="{{ hasFormError }}" hint-placeholder-val="{{ false }}"><span style="color:var(--neg); font-size:13px">{{ formError }}</span></sc-if>
+      <div style="display:flex; gap:8px; padding-top:6px; flex-wrap:wrap">
+        <button onClick="{{ bookIn }}" style="height:44px; padding:0 20px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; cursor:pointer" style-hover="filter:brightness(1.08)">Book in unit</button>
+        <button onClick="{{ goStock }}" style="height:44px; padding:0 16px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500; cursor:pointer" style-hover="background:var(--sunken)">Cancel</button>
+      </div>
+    </div>
+    <div style="flex:1 1 280px; min-width:0; display:flex; flex-direction:column; gap:16px; padding:24px; border-radius:12px; background:var(--sunken)">
+      <span style="font-size:13px; font-weight:600; color:var(--ink2)">Margin</span>
+      <span style="font-size:40px; font-weight:600; letter-spacing:-0.02em; line-height:1">{{ m.big }}</span>
+      <span style="color:var(--ink2)">{{ m.sub }}</span>
+      <div style="height:6px; border-radius:999px; background:var(--line)"><div style="{{ m.bar }}"></div></div>
+      <sc-if value="{{ m.neg }}" hint-placeholder-val="{{ false }}"><span style="color:var(--neg); font-size:13px; font-weight:500">Price is below cost.</span></sc-if>
+      <div style="display:flex; flex-direction:column; gap:8px; padding-top:12px; border-top:1px solid var(--line2); font-size:13px">
+        <div style="display:flex; justify-content:space-between"><span style="color:var(--ink2)">Price</span><span>{{ m.price }}</span></div>
+        <div style="display:flex; justify-content:space-between"><span style="color:var(--ink2)">Cost</span><span>{{ m.cost }}</span></div>
+        <div style="display:flex; justify-content:space-between; font-weight:600"><span>Margin</span><span>{{ m.big }}</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ isTokens }}" hint-placeholder-val="{{ false }}">
+<div style="padding:40px; display:flex; flex-direction:column; gap:40px">
+  <div style="display:flex; flex-direction:column; gap:4px"><h1 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Tokens</h1><span style="color:var(--ink2)">Hanken Grotesk for UI, JetBrains Mono for SKUs. Tabular figures throughout. Dark uses warm near-blacks and the same blue, lightened. All text pairs meet WCAG AA (4.5:1).</span></div>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Colour</h2>
+    <div style="display:flex; gap:16px; padding:0 0 8px; font-size:12px; color:var(--ink3); border-bottom:1px solid var(--line)"><span style="width:120px">Token</span><span style="flex:1">Use</span><span style="width:150px">Light</span><span style="width:150px">Dark</span></div>
+    <sc-for list="{{ tokColors }}" as="c" hint-placeholder-count="8">
+    <div style="display:flex; gap:16px; align-items:center; font-size:13px">
+      <span style="width:120px; font-family:'JetBrains Mono', monospace; font-size:12px">{{ c.name }}</span><span style="flex:1; color:var(--ink2)">{{ c.use }}</span>
+      <span style="width:150px; display:flex; align-items:center; gap:8px"><span style="{{ c.lsw }}"></span><span style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink2)">{{ c.light }}</span></span>
+      <span style="width:150px; display:flex; align-items:center; gap:8px"><span style="{{ c.dsw }}"></span><span style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink2)">{{ c.dark }}</span></span>
+    </div>
+    </sc-for>
+  </div>
+  <div style="display:flex; gap:48px; flex-wrap:wrap">
+    <div style="flex:2 1 360px; display:flex; flex-direction:column; gap:14px">
+      <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Type scale</h2>
+      <sc-for list="{{ tokType }}" as="t" hint-placeholder-count="6"><div style="display:flex; align-items:baseline; gap:16px"><span style="width:110px; font-size:12px; color:var(--ink3); flex-shrink:0">{{ t.name }} · {{ t.spec }}</span><span style="{{ t.style }}">{{ t.sample }}</span></div></sc-for>
+    </div>
+    <div style="flex:1 1 220px; display:flex; flex-direction:column; gap:14px">
+      <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Spacing</h2>
+      <sc-for list="{{ tokSpace }}" as="s" hint-placeholder-count="8"><div style="display:flex; align-items:center; gap:12px"><span style="width:28px; font-size:12px; color:var(--ink3)">{{ s.n }}</span><span style="{{ s.bar }}"></span></div></sc-for>
+    </div>
+    <div style="flex:1 1 220px; display:flex; flex-direction:column; gap:14px">
+      <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Radius</h2>
+      <sc-for list="{{ tokRadius }}" as="r" hint-placeholder-count="4"><div style="display:flex; align-items:center; gap:12px"><span style="{{ r.box }}"></span><span style="display:flex; flex-direction:column"><span style="font-size:13px; font-weight:500">{{ r.n }}</span><span style="font-size:12px; color:var(--ink3)">{{ r.use }}</span></span></div></sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isComponents }}" hint-placeholder-val="{{ false }}">
+<div style="padding:40px; display:flex; flex-direction:column; gap:36px">
+  <h1 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Components</h1>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Buttons</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+      <button style="height:44px; padding:0 18px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600">Primary</button>
+      <button style="height:44px; padding:0 18px; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:500">Secondary</button>
+      <button style="height:44px; padding:0 14px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font:inherit; font-weight:500">Ghost</button>
+      <button style="height:44px; padding:0 18px; border:1px solid var(--line2); border-radius:8px; background:transparent; color:var(--neg); font:inherit; font-weight:500">Write off</button>
+      <button style="height:44px; padding:0 18px; border:none; border-radius:8px; background:var(--accent); color:var(--accentInk); font:inherit; font-weight:600; opacity:0.4">Disabled</button>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Inputs</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:16px">
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Default</span><span style="height:44px; padding:0 12px; display:flex; align-items:center; border:1px solid var(--line2); border-radius:8px; background:var(--surface); color:var(--ink3)">Placeholder</span></label>
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Focused</span><span style="height:44px; padding:0 12px; display:flex; align-items:center; border:1px solid var(--accent); box-shadow:0 0 0 3px var(--accentSoft); border-radius:8px; background:var(--surface)">Oak dining table</span></label>
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Money</span><span style="height:44px; padding:0 12px; display:flex; align-items:center; gap:6px; border:1px solid var(--line2); border-radius:8px; background:var(--surface)"><span style="color:var(--ink3)">£</span>649</span></label>
+      <label style="display:flex; flex-direction:column; gap:6px"><span style="font-size:13px; font-weight:500">Error</span><span style="height:44px; padding:0 12px; display:flex; align-items:center; border:1px solid var(--neg); border-radius:8px; background:var(--surface)"></span><span style="font-size:12px; color:var(--neg)">Add a title</span></label>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Status pills</h2>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <span style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px; border-radius:999px; font-size:12px; font-weight:500; background:var(--okBg); color:var(--okFg)"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>In stock</span>
+      <span style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px; border-radius:999px; font-size:12px; font-weight:500; background:var(--resBg); color:var(--resFg)"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>Reserved</span>
+      <span style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px; border-radius:999px; font-size:12px; font-weight:500; background:var(--soldBg); color:var(--soldFg)"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>Sold</span>
+      <span style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px; border-radius:999px; font-size:12px; font-weight:500; background:var(--offBg); color:var(--offFg)"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>Written off</span>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:12px">
+    <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Table row · manager view</h2>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden">
+      <div style="display:flex; align-items:center; gap:16px; padding:0 20px; height:56px">
+        <span style="width:110px; font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--ink2)">U-24-0187</span><span style="flex:1; min-width:0; font-weight:500">Oak extending dining table</span><span style="width:104px; color:var(--ink2)">Ex-display</span><span style="width:92px; color:var(--ink2)">Millbrook</span><span style="width:84px; text-align:right; font-weight:500">£649</span><span style="width:72px; text-align:right; color:var(--ink2)">£310</span><span style="width:104px; text-align:right">£339 <span style="color:var(--ink3)">52%</span></span>
+        <span style="width:112px; padding-left:8px"><span style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px; border-radius:999px; font-size:12px; font-weight:500; background:var(--okBg); color:var(--okFg)"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>In stock</span></span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; gap:32px; flex-wrap:wrap">
+    <div style="flex:1 1 320px; display:flex; flex-direction:column; gap:12px">
+      <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Card · mobile</h2>
+      <div style="max-width:343px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:10px">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px"><div style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; font-size:15px">Velvet 3-seat sofa, teal</span><span style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink3)">U-24-0412</span></div><span style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px; border-radius:999px; font-size:12px; font-weight:500; background:var(--resBg); color:var(--resFg); white-space:nowrap"><span style="width:6px; height:6px; border-radius:999px; background:currentColor"></span>Reserved</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline"><span style="color:var(--ink2); font-size:13px">Graded B · Riverside</span><span style="font-weight:600; font-size:16px">£899</span></div>
+      </div>
+    </div>
+    <div style="flex:1 1 320px; display:flex; flex-direction:column; gap:12px">
+      <h2 style="margin:0; font-size:13px; font-weight:600; color:var(--ink2)">Timeline item</h2>
+      <div style="display:flex; gap:14px">
+        <div style="display:flex; flex-direction:column; align-items:center; width:10px; padding-top:6px"><span style="width:9px; height:9px; border-radius:999px; border:2px solid var(--accent); background:var(--surface)"></span><span style="flex:1; width:1px; background:var(--line2); margin-top:4px"></span></div>
+        <div style="display:flex; flex-direction:column; gap:2px; padding-bottom:20px"><span style="font-weight:500">Repriced £699 → £649</span><span style="color:var(--ink2); font-size:13px">Clearance weekend</span><span style="color:var(--ink3); font-size:12px">Dana Okafor · 18 Nov 2026, 16:25</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;signin&quot;,&quot;list&quot;,&quot;detail&quot;,&quot;receive&quot;,&quot;tokens&quot;,&quot;components&quot;],&quot;default&quot;:&quot;signin&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;role&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;manager&quot;,&quot;sales&quot;,&quot;warehouse&quot;],&quot;default&quot;:&quot;manager&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;system&quot;,&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;system&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;query&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;unitSku&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;U-24-0187&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;prefill&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;minHeight&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  static SITES = ['Millbrook', 'Eastgate', 'Riverside'];
+  static CATS = ['Sofas', 'Chairs', 'Tables', 'Dining', 'Storage', 'Beds', 'Outdoor'];
+  static CONDS = ['New (boxed)', 'Ex-display', 'Graded B', 'Graded C'];
+  static STATUSES = ['In stock', 'Reserved', 'Sold', 'Written off'];
+  static USERS = {
+    manager: { name: 'Dana Okafor', initials: 'DO', role: 'Manager', scope: 'All sites' },
+    sales: { name: 'Tom Reid', initials: 'TR', role: 'Sales', scope: 'Millbrook' },
+    warehouse: { name: 'Sam Patel', initials: 'SP', role: 'Warehouse', scope: 'Riverside' },
+  };
+  static DARK = { '--bg': '#131312', '--surface': '#1B1B19', '--sunken': '#232321', '--ink': '#ECEAE5', '--ink2': '#A6A39C', '--ink3': '#938F87', '--line': '#2B2A27', '--line2': '#3B3A36', '--accent': 'oklch(0.74 0.11 255)', '--accentInk': '#10131A', '--accentSoft': 'oklch(0.30 0.05 255)', '--okBg': 'oklch(0.30 0.05 150)', '--okFg': 'oklch(0.83 0.10 150)', '--resBg': 'oklch(0.32 0.05 75)', '--resFg': 'oklch(0.86 0.10 80)', '--soldBg': '#2B2A27', '--soldFg': '#B8B5AE', '--offBg': 'oklch(0.30 0.06 25)', '--offFg': 'oklch(0.82 0.10 25)', '--neg': 'oklch(0.72 0.14 25)', '--negInk': '#1A0F0D', colorScheme: 'dark' };
+  static RAW = [
+    ['U-24-0187', 'Oak extending dining table', 'Dining', 'Ex-display', 'Millbrook', 310, 649, 'In stock', 12, '160–220 × 90 × 76 cm'],
+    ['U-24-0412', 'Velvet 3-seat sofa, teal', 'Sofas', 'Graded B', 'Riverside', 420, 899, 'Reserved', 18, '214 × 92 × 84 cm'],
+    ['U-24-0233', 'Walnut sideboard, 4-door', 'Storage', 'New (boxed)', 'Eastgate', 265, 549, 'In stock', 9, '180 × 45 × 80 cm'],
+    ['U-24-0191', 'Leather recliner armchair', 'Chairs', 'Graded C', 'Millbrook', 140, 279, 'Sold', 5, '88 × 94 × 102 cm'],
+    ['U-24-0398', 'Upholstered king bed frame, grey', 'Beds', 'Ex-display', 'Riverside', 230, 499, 'In stock', 3, '165 × 215 × 110 cm'],
+    ['U-24-0240', 'Rattan garden lounge set', 'Outdoor', 'Graded B', 'Eastgate', 380, 729, 'In stock', 16, '4 pieces'],
+    ['U-24-0176', 'Marble-top coffee table', 'Tables', 'Graded C', 'Millbrook', 95, 189, 'Written off', 2, '110 × 60 × 42 cm'],
+    ['U-24-0202', 'Set of 4 bentwood chairs', 'Chairs', 'New (boxed)', 'Millbrook', 120, 259, 'Reserved', 19, 'Seat height 46 cm'],
+    ['U-24-0405', 'Glass display cabinet', 'Storage', 'Graded B', 'Riverside', 85, 199, 'In stock', 20, '80 × 40 × 180 cm'],
+    ['U-24-0195', 'Corner sofa, oatmeal linen', 'Sofas', 'Ex-display', 'Millbrook', 560, 1149, 'In stock', 14, '260 × 190 × 86 cm'],
+    ['U-24-0244', 'Bistro table, cast iron base', 'Tables', 'Graded B', 'Eastgate', 60, 139, 'Sold', 11, '70 cm round'],
+  ];
+  static fmt(n) { return (n < 0 ? '−£' : '£') + Math.abs(Math.round(n)).toLocaleString('en-GB'); }
+  static seed() {
+    const F = Component.fmt;
+    return Component.RAW.map(r => {
+      const [sku, title, cat, cond, site, cost, price, status, day, dims] = r;
+      const d = (n, t) => `${n} Nov 2026, ${t}`;
+      const local = site === 'Eastgate' ? 'Aisha Khan' : 'Tom Reid';
+      const first = sku === 'U-24-0187' ? 699 : price;
+      const h = [{ what: 'Received at Riverside', who: 'Sam Patel', when: d(day, '09:14'), note: `Booked in as ${cond}`, cost: `cost ${F(cost)}` },
+        { what: `Priced at ${F(first)}`, who: 'Dana Okafor', when: d(day, '10:02') }];
+      if (site !== 'Riverside') h.push({ what: `Moved Riverside → ${site}`, who: 'Sam Patel', when: d(day + 2, '08:40'), note: 'Morning van run' });
+      if (first !== price) h.push({ what: `Repriced ${F(first)} → ${F(price)}`, who: 'Dana Okafor', when: d(day + 6, '16:25'), note: 'Clearance weekend' });
+      if (status === 'Reserved') h.push({ what: 'Reserved', who: local, when: d(Math.min(day + 4, 25), '14:10'), note: 'Customer collecting Saturday' });
+      if (status === 'Sold') h.push({ what: `Sold for ${F(price)}`, who: local, when: d(day + 9, '15:32'), note: 'Card payment' });
+      if (status === 'Written off') h.push({ what: 'Written off', who: 'Dana Okafor', when: d(day + 6, '11:05'), note: 'Water damage to top' });
+      return { sku, title, cat, cond, site, cost, price, status, dims, received: `${day} Nov 2026`, history: h.reverse() };
+    });
+  }
+  rootRef = React.createRef();
+  state = {
+    screen: this.props.screen ?? 'signin', role: this.props.role ?? 'manager', theme: null, sysDark: false, compact: false,
+    q: this.props.query ?? '', fSite: 'all', fStatus: 'all', fCat: 'all', fCond: 'all',
+    units: Component.seed(), sel: this.props.unitSku ?? 'U-24-0187',
+    panel: null, moveTo: '', newPrice: '', woReason: 'Damaged beyond sale',
+    form: this.props.prefill ? { title: 'Mid-century armchair, mustard', cat: 'Chairs', cond: 'Graded B', cost: '145', price: '329', site: 'Riverside' } : { title: '', cat: 'Sofas', cond: 'Ex-display', cost: '', price: '', site: 'Riverside' },
+    formError: '', user: '', pass: '',
+  };
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.onMq = () => this.setState({ sysDark: this.mq.matches });
+    this.mq.addEventListener('change', this.onMq); this.onMq();
+    const el = this.rootRef.current; if (!el) return;
+    const check = w => { const c = w < 720; if (c !== this.state.compact) this.setState({ compact: c }); };
+    check(el.getBoundingClientRect().width);
+    this.ro = new ResizeObserver(([e]) => check(e.contentRect.width)); this.ro.observe(el);
+  }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); this.mq && this.mq.removeEventListener('change', this.onMq); }
+  componentDidUpdate(p) {
+    if (p.screen !== this.props.screen && this.props.screen) this.setState({ screen: this.props.screen });
+    if (p.role !== this.props.role && this.props.role) this.setState({ role: this.props.role });
+  }
+  now() { const d = new Date(); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toTimeString().slice(0, 5); }
+  update(sku, patch, entry) {
+    const me = Component.USERS[this.state.role];
+    this.setState(s => ({ panel: null, units: s.units.map(u => u.sku !== sku ? u : { ...u, ...patch, history: [{ who: me.name, when: this.now(), ...entry }, ...u.history] }) }));
+  }
+  pill(status) {
+    const k = { 'In stock': 'ok', 'Reserved': 'res', 'Sold': 'sold', 'Written off': 'off' }[status] || 'sold';
+    return { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '3px 10px 3px 8px', borderRadius: 999, fontSize: 12, fontWeight: 500, whiteSpace: 'nowrap', background: `var(--${k}Bg)`, color: `var(--${k}Fg)` };
+  }
+  renderVals() {
+    const C = Component, F = C.fmt, s = this.state;
+    const role = s.role, isManager = role === 'manager', me = C.USERS[role];
+    const pt = this.props.theme && this.props.theme !== 'system' ? this.props.theme : null;
+    const dark = (s.theme ?? pt ?? (s.sysDark ? 'dark' : 'light')) === 'dark';
+    const go = screen => () => this.setState({ screen, panel: null });
+    const set = k => e => this.setState({ [k]: e.target.value });
+    const setF = k => e => { const v = e.target.value; this.setState(st => ({ form: { ...st.form, [k]: v }, formError: '' })); };
+    const demo = r => () => this.setState({ role: r, screen: 'list', fSite: 'all', q: '', form: { ...s.form, site: r === 'sales' ? 'Millbrook' : 'Riverside' } });
+    const pct = u => u.price > 0 ? Math.round((u.price - u.cost) / u.price * 100) + '%' : '';
+    const scope = role === 'sales' ? s.units.filter(u => u.site === 'Millbrook') : s.units;
+    const q = s.q.trim().toLowerCase();
+    const filtered = scope.filter(u => (!q || (u.title + ' ' + u.sku + ' ' + u.cat).toLowerCase().includes(q))
+      && (role === 'sales' || s.fSite === 'all' || u.site === s.fSite) && (s.fStatus === 'all' || u.status === s.fStatus)
+      && (s.fCat === 'all' || u.cat === s.fCat) && (s.fCond === 'all' || u.cond === s.fCond));
+    const rows = filtered.map(u => ({ ...u, priceF: F(u.price), costF: F(u.cost), marginF: F(u.price - u.cost), pctF: pct(u), pill: this.pill(u.status), open: () => this.setState({ sel: u.sku, screen: 'detail', panel: null }) }));
+    const opts = (all, list) => [{ v: 'all', l: all }, ...list.map(v => ({ v, l: v }))];
+    const screen = s.screen;
+    const navActive = screen === 'receive' ? 'receive' : 'list';
+    const navItem = (key, label) => ({ label, go: go(key), style: { height: 36, padding: '0 12px', border: 'none', borderRadius: 8, background: navActive === key ? 'var(--sunken)' : 'transparent', color: navActive === key ? 'var(--ink)' : 'var(--ink2)', font: 'inherit', fontWeight: 500, cursor: 'pointer' } });
+    const canReceive = role !== 'sales';
+    // detail
+    const u = s.units.find(x => x.sku === s.sel) || s.units[0];
+    const live = u.status === 'In stock' || u.status === 'Reserved';
+    const canSellHere = isManager || (role === 'sales' && u.site === 'Millbrook');
+    const act = { reserve: canSellHere && u.status === 'In stock', release: canSellHere && u.status === 'Reserved', sell: canSellHere && live, move: (isManager || role === 'warehouse') && live, reprice: isManager && live, writeoff: isManager && live };
+    const hasActions = Object.values(act).some(Boolean);
+    const actionNote = !live ? `No further actions. This unit is ${u.status.toLowerCase()}.` : role === 'warehouse' ? 'Warehouse can move units between sites. Selling and pricing happen in store.' : role === 'sales' ? 'Pricing and write-offs are handled by a manager.' : '';
+    const np = parseFloat(s.newPrice);
+    const repriceHint = isFinite(np) && np > 0 ? `Margin at ${F(np)}: ${F(np - u.cost)} (${Math.round((np - u.cost) / np * 100)}%)` : `Current price ${F(u.price)}, cost ${F(u.cost)}`;
+    // receive
+    const cost = parseFloat(s.form.cost), price = parseFloat(s.form.price), valid = isFinite(cost) && isFinite(price) && price > 0;
+    const mAmt = valid ? price - cost : 0, mPct = valid ? mAmt / price * 100 : 0;
+    const m = { big: valid ? F(mAmt) : '—', sub: valid ? `${mPct.toFixed(1)}% of price${cost > 0 ? ` · ${(price / cost).toFixed(2)}× cost` : ''}` : 'Enter cost and price to see margin', neg: valid && mAmt < 0, price: isFinite(price) ? F(price) : '—', cost: isFinite(cost) ? F(cost) : '—',
+      bar: { height: '100%', borderRadius: 999, width: Math.max(0, Math.min(100, mPct)) + '%', background: 'var(--accent)', transition: 'width .2s' } };
+    const sw = bg => ({ width: 28, height: 28, borderRadius: 6, background: bg, border: '1px solid rgba(128,128,128,.25)', flexShrink: 0 });
+    const tokColors = [
+      ['--bg', 'Page background', '#F6F5F2', '#131312'], ['--surface', 'Cards, table, inputs', '#FFFFFF', '#1B1B19'], ['--sunken', 'Hover, readouts', '#F0EEE9', '#232321'],
+      ['--ink', 'Primary text', '#1D1C1A', '#ECEAE5'], ['--ink2', 'Secondary text', '#5F5C56', '#A6A39C'], ['--ink3', 'Labels, meta', '#6F6B64', '#938F87'],
+      ['--line', 'Dividers', '#E6E3DC', '#2B2A27'], ['--line2', 'Input borders', '#D5D1C8', '#3B3A36'],
+      ['--accent', 'Primary action, focus', 'oklch(0.48 0.12 255)', 'oklch(0.74 0.11 255)'], ['--accentInk', 'Text on accent', '#FFFFFF', '#10131A'], ['--accentSoft', 'Focus ring', 'oklch(0.94 0.025 255)', 'oklch(0.30 0.05 255)'],
+      ['--okFg', 'In stock text', 'oklch(0.42 0.09 150)', 'oklch(0.83 0.10 150)'], ['--okBg', 'In stock fill', 'oklch(0.95 0.035 150)', 'oklch(0.30 0.05 150)'],
+      ['--resFg', 'Reserved text', 'oklch(0.46 0.09 65)', 'oklch(0.86 0.10 80)'], ['--resBg', 'Reserved fill', 'oklch(0.95 0.045 80)', 'oklch(0.32 0.05 75)'],
+      ['--soldFg', 'Sold text', '#55524C', '#B8B5AE'], ['--soldBg', 'Sold fill', '#ECEAE5', '#2B2A27'],
+      ['--offFg', 'Written off text', 'oklch(0.48 0.13 25)', 'oklch(0.82 0.10 25)'], ['--offBg', 'Written off fill', 'oklch(0.95 0.03 25)', 'oklch(0.30 0.06 25)'],
+      ['--neg', 'Negative margin, destructive', 'oklch(0.52 0.15 25)', 'oklch(0.72 0.14 25)'], ['--negInk', 'Text on destructive', '#FFFFFF', '#1A0F0D'],
+    ].map(([name, use, light, dk]) => ({ name, use, light, dark: dk, lsw: sw(light), dsw: sw(dk) }));
+    const tokType = [['Display', '36/600', 36, 600, '£1,149'], ['Title', '28/600', 28, 600, 'Receive stock'], ['Heading', '16/600', 16, 600, 'No units match'], ['Body', '14/400', 14, 400, 'Booked in as Ex-display'], ['Label', '13/500', 13, 500, 'Condition'], ['Meta', '12/400', 12, 400, 'Dana Okafor · 18 Nov 2026'], ['Mono', '13/400', 13, 400, 'U-24-0187']]
+      .map(([name, spec, size, w, sample]) => ({ name, spec, sample, style: { fontSize: size, fontWeight: w, letterSpacing: size > 20 ? '-0.02em' : 0, lineHeight: 1.2, fontFamily: name === 'Mono' ? "'JetBrains Mono', monospace" : 'inherit' } }));
+    const tokSpace = [4, 8, 12, 16, 20, 24, 32, 48, 64].map(n => ({ n, bar: { width: n * 2, height: 10, borderRadius: 2, background: 'var(--accent)', opacity: 0.85 } }));
+    const tokRadius = [[4, 'Tags, small chips'], [8, 'Buttons, inputs'], [12, 'Cards, table, photo'], [999, 'Pills, avatars']].map(([n, use]) => ({ n: n === 999 ? 'Full' : n + 'px', use, box: { width: 44, height: 44, borderRadius: n, border: '1.5px solid var(--ink2)', background: 'var(--surface)', flexShrink: 0 } }));
+    return {
+      rootRef: this.rootRef,
+      themeVars: { ...(dark ? C.DARK : {}), minHeight: this.props.minHeight ?? '100vh', display: 'flex', flexDirection: 'column' },
+      compact: s.compact, wide: !s.compact,
+      navStyle: s.compact ? { display: 'flex', gap: 2, order: 3, flexBasis: '100%', marginLeft: -12 } : { display: 'flex', gap: 2, flex: 1, minWidth: 0, order: 0 },
+      isSignin: screen === 'signin', isList: screen === 'list', isDetail: screen === 'detail', isReceive: screen === 'receive', isTokens: screen === 'tokens', isComponents: screen === 'components',
+      showHeader: ['list', 'detail', 'receive'].includes(screen), me, isManager, canReceive,
+      nav: canReceive ? [navItem('list', 'Stock'), navItem('receive', 'Receive')] : [navItem('list', 'Stock')],
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }), themeLabel: dark ? 'Light' : 'Dark', themeTitle: dark ? 'Switch to light theme' : 'Switch to dark theme',
+      signOut: () => this.setState({ screen: 'signin' }),
+      user: s.user, pass: s.pass, setUser: set('user'), setPass: set('pass'),
+      signIn: () => this.setState({ role: 'manager', screen: 'list' }),
+      demoManager: demo('manager'), demoSales: demo('sales'), demoWarehouse: demo('warehouse'),
+      goStock: go('list'), goReceive: go('receive'),
+      q: s.q, setQ: set('q'), fSite: role === 'sales' ? 'Millbrook' : s.fSite, fStatus: s.fStatus, fCat: s.fCat, fCond: s.fCond,
+      setSite: set('fSite'), setStatus: set('fStatus'), setCat: set('fCat'), setCond: set('fCond'), siteLocked: role === 'sales',
+      siteOpts: role === 'sales' ? [{ v: 'Millbrook', l: 'Millbrook' }] : opts('All sites', C.SITES), statusOpts: opts('Any status', C.STATUSES), catOpts: opts('All categories', C.CATS), condOpts: opts('Any condition', C.CONDS),
+      clearFilters: () => this.setState({ q: '', fSite: 'all', fStatus: 'all', fCat: 'all', fCond: 'all' }),
+      countLabel: filtered.length === scope.length ? `${scope.length} units${role === 'sales' ? ' at Millbrook' : ' across 3 sites'}` : `${filtered.length} of ${scope.length} units`,
+      rows, isEmpty: rows.length === 0, showTable: rows.length > 0 && !s.compact, showCards: rows.length > 0 && s.compact,
+      emptyText: q ? `Nothing matches “${s.q.trim()}” with these filters. Check the SKU, or widen the filters.` : 'No units fit this combination of filters.',
+      unit: { ...u, priceF: F(u.price), costF: F(u.cost), marginF: F(u.price - u.cost), pctF: pct(u), pill: this.pill(u.status) },
+      facts: [{ k: 'Category', v: u.cat }, { k: 'Condition', v: u.cond }, { k: 'Site', v: u.site }, { k: 'Received', v: u.received }, { k: 'Size', v: u.dims || '—' }],
+      act, hasActions, actionNote, hasActionNote: !!actionNote,
+      panelSell: s.panel === 'sell', panelMove: s.panel === 'move', panelReprice: s.panel === 'reprice', panelWriteOff: s.panel === 'writeoff',
+      closePanel: () => this.setState({ panel: null }),
+      doReserve: () => this.update(u.sku, { status: 'Reserved' }, { what: 'Reserved', note: 'Held for customer' }),
+      doRelease: () => this.update(u.sku, { status: 'In stock' }, { what: 'Reservation released' }),
+      openSell: () => this.setState({ panel: 'sell' }),
+      openMove: () => this.setState({ panel: 'move', moveTo: C.SITES.find(x => x !== u.site) }),
+      openReprice: () => this.setState({ panel: 'reprice', newPrice: String(u.price) }),
+      openWriteOff: () => this.setState({ panel: 'writeoff' }),
+      moveTo: s.moveTo, setMoveTo: set('moveTo'), moveOpts: C.SITES.filter(x => x !== u.site),
+      newPrice: s.newPrice, setNewPrice: set('newPrice'), repriceHint,
+      woReason: s.woReason, setWoReason: set('woReason'), woOpts: ['Damaged beyond sale', 'Missing parts', 'Lost or unaccounted for', 'Donated'],
+      writeOffHint: isManager ? `Records a loss of ${F(u.cost)} at cost.` : '',
+      confirmSell: () => this.update(u.sku, { status: 'Sold' }, { what: `Sold for ${F(u.price)}`, note: 'Card payment' }),
+      confirmMove: () => this.update(u.sku, { site: s.moveTo }, { what: `Moved ${u.site} → ${s.moveTo}` }),
+      confirmReprice: () => { if (isFinite(np) && np > 0 && np !== u.price) this.update(u.sku, { price: np }, { what: `Repriced ${F(u.price)} → ${F(np)}` }); else this.setState({ panel: null }); },
+      confirmWriteOff: () => this.update(u.sku, { status: 'Written off' }, { what: 'Written off', note: s.woReason, cost: `loss ${F(u.cost)}` }),
+      timeline: u.history.map((h, i, a) => { const note = [h.note, isManager ? h.cost : null].filter(Boolean).join(' · '); return { ...h, note, hasNote: !!note, notLast: i < a.length - 1 }; }),
+      receiveBlocked: !canReceive, receiveOpen: canReceive,
+      form: s.form, fTitle: setF('title'), fCat: setF('cat'), fCond: setF('cond'), fCost: setF('cost'), fPrice: setF('price'), fSite: setF('site'),
+      cats: C.CATS, conds: C.CONDS, sites: C.SITES, m, formError: s.formError, hasFormError: !!s.formError,
+      bookIn: () => {
+        if (!s.form.title.trim()) return this.setState({ formError: 'Add a title.' });
+        if (!valid) return this.setState({ formError: 'Enter a cost and a price.' });
+        const next = Math.max(...s.units.map(x => parseInt(x.sku.slice(-4), 10))) + 1;
+        const sku = 'U-24-' + String(next).padStart(4, '0'), when = this.now();
+        const nu = { sku, title: s.form.title.trim(), cat: s.form.cat, cond: s.form.cond, site: s.form.site, cost, price, status: 'In stock', dims: '', received: when.split(',')[0],
+          history: [{ what: `Priced at ${F(price)}`, who: me.name, when }, { what: `Received at ${s.form.site}`, who: me.name, when, note: `Booked in as ${s.form.cond}`, cost: `cost ${F(cost)}` }] };
+        this.setState({ units: [nu, ...s.units], sel: sku, screen: 'detail', form: { title: '', cat: 'Sofas', cond: 'Ex-display', cost: '', price: '', site: s.form.site } });
+      },
+      tokColors, tokType, tokSpace, tokRadius,
+    };
+  }
+}
+</script>
+</body>
+</html>
