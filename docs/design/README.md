@@ -230,3 +230,7 @@ One line each, newest last: what the reference was silent on, and what was chose
 - Stock list with no units at all (nothing to filter): "No units yet", with no clear button.
 - Stock list filters apply as you change them (search after a 300ms pause) and live in the URL; the sales site select is shown locked to their site.
 - Stock list rows link to `/stock/<SKU>`; the unit detail screen is a later task.
+- Receive stock: the form has no browser-side "required" checks, so the reference's red error line is what a bad submit shows; the server action returns the first wrong field in form order. Category and Condition, and Cost and Price, stay side by side at 375px as well.
+- Receive stock after saving: opens `/stock/<SKU>`, the same link the list rows use; the unit detail screen is a later task, so until then it is a not-found page.
+- Receive stock margin readout: percent of price to one decimal and the multiple of cost to two, as drawn (55.9%, 2.27×); with a zero price or cost the part that cannot be worked out is left out.
+- Receive stock errors the reference does not draw: a database refusal (US003 sales, US005 bad detail) or an unreachable database shows one plain sentence in the same red line.

@@ -49,3 +49,21 @@ export function marginPercent(pricePence: number, costPence: number): number | n
   if (pricePence === 0) return null;
   return Math.round((marginPence(pricePence, costPence) * 100) / pricePence);
 }
+
+export type MarginSummary = {
+  marginPence: number;
+  /** Margin as a percentage of the price to one decimal ("55.9"); null when the price is zero. */
+  percentOfPrice: string | null;
+  /** Price as a multiple of cost to two decimals ("2.27"); null when the cost is zero. */
+  multipleOfCost: string | null;
+};
+
+/** The receive form's margin readout: the amount, the percentage of price and the multiple of cost. */
+export function marginSummary(pricePence: number, costPence: number): MarginSummary {
+  const margin = marginPence(pricePence, costPence);
+  return {
+    marginPence: margin,
+    percentOfPrice: pricePence === 0 ? null : ((margin * 100) / pricePence).toFixed(1),
+    multipleOfCost: costPence === 0 ? null : (pricePence / costPence).toFixed(2),
+  };
+}
