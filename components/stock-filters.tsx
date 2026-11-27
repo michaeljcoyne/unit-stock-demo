@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   CONDITION_LABELS,
@@ -15,11 +15,24 @@ import {
 const controlClass =
   "h-11 min-w-0 rounded-md border border-line2 bg-surface px-3 text-ink outline-none focus:border-accent focus:ring-3 focus:ring-accent-soft disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink2";
 
+function fromFilters(filters: UnitFilters) {
+  return {
+    q: filters.search,
+    site: filters.site ? String(filters.site) : "",
+    status: filters.status ?? "",
+    category: filters.category ?? "",
+    condition: filters.condition ?? "",
+  };
+}
+
 /**
  * Search box and the four selects. They live in the URL: changing a select, or pausing while
  * typing, replaces the search params, and the server component re-renders. Without JavaScript
  * the form still submits as a plain GET with Enter. A site fixed by `lockedSite` (sales) is shown
- * but not editable; row-level security limits what they see either way.
+ * but not editable; row-level security limits what they see either way. The controls follow the
+ * URL: when the search params change by any route (Back, a Clear link, the header's Stock link)
+ * they are reset from `filters`, except the search box while it has focus, so typing is not
+ * overwritten mid-debounce.
  */
 export function StockFilters({
   filters,
@@ -32,10 +45,24 @@ export function StockFilters({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const [values, setValues] = useState(() => fromFilters(filters));
+  const incoming = fromFilters(filters);
+  const incomingKey = JSON.stringify(incoming);
+  const [seenKey, setSeenKey] = useState(incomingKey);
+  const [searchFocused, setSearchFocused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const categories = filters.category && !(UNIT_CATEGORIES as readonly string[]).includes(filters.category)
     ? [...UNIT_CATEGORIES, filters.category]
     : UNIT_CATEGORIES;
+
+  if (seenKey !== incomingKey) {
+    setSeenKey(incomingKey);
+    setValues(searchFocused ? { ...incoming, q: values.q } : incoming);
+  }
+
+  function set(name: keyof typeof values, value: string) {
+    setValues((current) => ({ ...current, [name]: value }));
+  }
 
   function apply(form: HTMLFormElement) {
     clearTimeout(timer.current);
@@ -71,7 +98,10 @@ export function StockFilters({
       <input
         type="search"
         name="q"
-        defaultValue={filters.search}
+        value={values.q}
+        onChange={(event) => set("q", event.target.value)}
+        onFocus={() => setSearchFocused(true)}
+        onBlur={() => setSearchFocused(false)}
         placeholder="Search by SKU, item or category"
         aria-label="Search by SKU, item or category"
         autoComplete="off"
@@ -83,7 +113,8 @@ export function StockFilters({
           <option value={lockedSite.id}>{lockedSite.name}</option>
         </select>
       ) : (
-        <select name="site" aria-label="Site" defaultValue={filters.site ?? ""} className={controlClass}>
+        <select name="site" aria-label="Site" value={values.site}
+          onChange={(event) => set("site", event.target.value)} className={controlClass}>
           <option value="">All sites</option>
           {sites.map((site) => (
             <option key={site.id} value={site.id}>
@@ -92,7 +123,8 @@ export function StockFilters({
           ))}
         </select>
       )}
-      <select name="status" aria-label="Status" defaultValue={filters.status ?? ""} className={controlClass}>
+      <select name="status" aria-label="Status" value={values.status}
+          onChange={(event) => set("status", event.target.value)} className={controlClass}>
         <option value="">Any status</option>
         {UNIT_STATUSES.map((status) => (
           <option key={status} value={status}>
@@ -100,7 +132,8 @@ export function StockFilters({
           </option>
         ))}
       </select>
-      <select name="category" aria-label="Category" defaultValue={filters.category ?? ""} className={controlClass}>
+      <select name="category" aria-label="Category" value={values.category}
+          onChange={(event) => set("category", event.target.value)} className={controlClass}>
         <option value="">All categories</option>
         {categories.map((category) => (
           <option key={category} value={category}>
@@ -108,7 +141,8 @@ export function StockFilters({
           </option>
         ))}
       </select>
-      <select name="condition" aria-label="Condition" defaultValue={filters.condition ?? ""} className={controlClass}>
+      <select name="condition" aria-label="Condition" value={values.condition}
+          onChange={(event) => set("condition", event.target.value)} className={controlClass}>
         <option value="">Any condition</option>
         {UNIT_CONDITIONS.map((condition) => (
           <option key={condition} value={condition}>
