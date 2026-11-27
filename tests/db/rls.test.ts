@@ -116,7 +116,7 @@ describe("role matrix", () => {
       const before = await t.db.query<{ n: number }>("select count(*)::int as n from public.units");
       const result = await outcome(
         t.asUser(userId, (tx) =>
-          tx.query("select public.receive_unit('Pine bookcase', 'Storage', 'graded', 5000, 9900, $1)", [siteId]),
+          tx.query("select public.receive_unit('Pine bookcase', 'Storage', 'graded_c', 5000, 9900, $1)", [siteId]),
         ),
       );
       expect(result).toBe(expected);
