@@ -133,7 +133,7 @@ export async function listUnits(
 
   let page = filters.page;
   let result = await build(page);
-  // A page past the end (a stale link) is a PostgREST range error: fall back to the last page.
+  // A page past the end (a stale link) is a PostgREST range error: fall back to page 1.
   if (result.error && page > 1) {
     page = 1;
     result = await build(page);
