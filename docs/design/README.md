@@ -225,3 +225,8 @@ One line each, newest last: what the reference was silent on, and what was chose
 - Theme choice is kept in `localStorage` and applied by a small script in `<head>` before first paint (no flash); with nothing stored the theme follows the system.
 - Header while the session loads: the brand shows at once; nav, theme button and user stream in together a moment later (no skeleton, the gap is a few tens of milliseconds).
 - Header scope line: managers read "All sites"; sales and warehouse read their own site's name from `sites` (the export's warehouse user shows "Riverside").
+- Stock list money: whole pounds show without pence (£649), anything else with them (£649.99): the database prices end in 99p, so most rows show pence.
+- Stock list paging: 25 units a page, newest first, with "1–25 of 40", Previous and Next under the list; shown only when there is more than one page. The reference draws no pagination.
+- Stock list with no units at all (nothing to filter): "No units yet", with no clear button.
+- Stock list filters apply as you change them (search after a 300ms pause) and live in the URL; the sales site select is shown locked to their site.
+- Stock list rows link to `/stock/<SKU>`; the unit detail screen is a later task.
