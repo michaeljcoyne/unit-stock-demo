@@ -219,3 +219,9 @@ only from the pictures.
 One line each, newest last: what the reference was silent on, and what was chosen.
 
 - Sign in error: the receive form's red error text under the fields (owner-approved, decision #3059).
+- Usernames: the database only allows `^[a-z0-9_]{3,32}$`, so the sign-in placeholder reads `e.g. dana_okafor` (the export showed `dana.okafor`) and the demo accounts are `demo_manager`, `demo_sales`, `demo_warehouse`.
+- Sign-in error for the demo buttons: the same red error text, placed under the three demo buttons rather than under the fields, so it sits next to what was pressed.
+- A failed sign-in keeps the typed username and clears the password.
+- Theme choice is kept in `localStorage` and applied by a small script in `<head>` before first paint (no flash); with nothing stored the theme follows the system.
+- Header while the session loads: the brand shows at once; nav, theme button and user stream in together a moment later (no skeleton, the gap is a few tens of milliseconds).
+- Header scope line: managers read "All sites"; sales and warehouse read their own site's name from `sites` (the export's warehouse user shows "Riverside").

@@ -34,8 +34,14 @@ real one.
 - **Supabase**: Postgres and Auth. Clients come from `@supabase/ssr`:
   `lib/supabase/server.ts` for server components and actions (per request, cookie session) and
   `lib/supabase/client.ts` for client components. Public settings are validated by `lib/env.ts`.
+- **Sign-in** is Supabase Auth with usernames: `lib/auth.ts` maps a username to
+  `<username>@staff.millbrook.invalid`, holds the public demo accounts (one per role) and
+  `requireStaff()`, which server components and actions call for the signed-in profile.
+  `proxy.ts` refreshes the session on every request and sends signed-out visitors to `/login`.
 - **Zod** for validating input at the edges (forms, env).
-- **Tailwind CSS v4** for styling, once the design is approved.
+- **Tailwind CSS v4** for styling. The design tokens from `docs/design/tokens.md` live in
+  `app/globals.css` (light, dark, and Tailwind `@theme` names such as `bg-surface`, `text-ink2`,
+  `wide:`); components use those, never a literal colour.
 - **Vitest** for unit tests, **ESLint** (flat config, `eslint-config-next`) for linting.
 - **Vercel** for hosting and per-PR preview deploys; **GitHub Actions** for CI.
 
