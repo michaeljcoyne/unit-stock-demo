@@ -129,3 +129,7 @@ worked under.
 - [docs/demo.md](docs/demo.md): demo accounts, data and the nightly reset.
 - [docs/hosting.md](docs/hosting.md): Supabase, Vercel and the GitHub secrets.
 - [docs/features/](docs/features/): a note per piece of work, with what changed and how it was checked.
+
+## License
+
+MIT: see [LICENSE](LICENSE).
