@@ -60,7 +60,20 @@ real one.
   the Postgres service in GitHub Actions.
 - **Small pull requests**, one concern each, with clear commit messages. CI must be green.
 - **Test on the preview.** Check a change on its Vercel preview deploy before asking for review.
-- **No design invention.** UI follows the owner-approved design in `docs/design/` once it exists.
+- **No design invention.** UI follows the owner-approved design in `docs/design/`. Where it is silent, decide in
+  its spirit (same tokens, spacing and type, one accent) and add one line to "Decisions made while building"
+  in `docs/design/README.md`.
+- **Record lasting choices** as a numbered file in `docs/decisions/` and add it to that folder's README.
+
+## Where things are
+
+- `app/`, `components/`, `lib/`: the Next.js app (`app/login`, `app/(app)/stock` for the list, unit detail
+  and receive screens).
+- `supabase/migrations/`, `supabase/seed.sql`: the schema, policies, stock functions and demo data.
+- `test/`: unit and component tests. `tests/db/`: database tests (RLS, functions, migrations, reset).
+  `e2e/`: Playwright specs per demo role.
+- `docs/`: `decisions/` (why), `design/` (the approved screens and tokens), `demo.md`, `hosting.md`,
+  `features/` (a note per task), `screenshots/`.
 
 ## Commands
 
