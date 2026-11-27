@@ -67,6 +67,10 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
   const [price, setPrice] = useState("");
   const [pending, startTransition] = useTransition();
 
+  // A refusal can refresh the page with fewer actions (the unit was sold meanwhile): a panel for an
+  // action no longer offered must not stay open with a live confirm button, nor come back later.
+  if (panel !== null && !actions.includes(panel)) setPanel(null);
+
   function open(next: Panel) {
     setError(null);
     setPrice("");
@@ -78,8 +82,12 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
     setError(null);
   }
 
+  // A function `action` on <form> makes React reset the uncontrolled fields once it returns, even when it
+  // returns an error, so a refused Move would snap back to the first site. Submitting by hand keeps the choice.
   function submit(action: (formData: FormData) => Promise<StockActionResult>) {
-    return (formData: FormData) =>
+    return (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
       startTransition(async () => {
         const result = await action(formData);
         if (result.ok) {
@@ -88,6 +96,7 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
           setError(result.error);
         }
       });
+    };
   }
 
   const unitFields = (
@@ -135,7 +144,7 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
           {actions.map((action) => {
             if (action === "reserve" || action === "release") {
               return (
-                <form key={action} action={submit(action === "reserve" ? reserveUnit : releaseUnit)} className="contents">
+                <form key={action} onSubmit={submit(action === "reserve" ? reserveUnit : releaseUnit)} className="contents">
                   {unitFields}
                   <button
                     type="submit"
@@ -155,7 +164,7 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
       {note && !finalNote ? <p className="text-label text-ink2">{note}</p> : null}
 
       {panel === "sell" ? (
-        <form id="unit-action-panel" action={submit(sellUnit)} className={panelClass}>
+        <form id="unit-action-panel" onSubmit={submit(sellUnit)} className={panelClass}>
           {unitFields}
           <span className="font-semibold">Sell this unit for {formatPenceShort(unit.pricePence)}?</span>
           <span className="text-label text-ink2">It will be marked Sold and removed from available stock.</span>
@@ -164,7 +173,7 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
       ) : null}
 
       {panel === "move" ? (
-        <form id="unit-action-panel" action={submit(moveUnit)} className={panelClass}>
+        <form id="unit-action-panel" onSubmit={submit(moveUnit)} className={panelClass}>
           {unitFields}
           <label className="flex flex-col gap-1.5">
             <span className={fieldLabel}>Move from {unit.siteName} to</span>
@@ -181,7 +190,7 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
       ) : null}
 
       {panel === "reprice" ? (
-        <form id="unit-action-panel" action={submit(repriceUnit)} className={panelClass}>
+        <form id="unit-action-panel" onSubmit={submit(repriceUnit)} className={panelClass}>
           {unitFields}
           <label className="flex flex-col gap-1.5">
             <span className={fieldLabel}>New price</span>
@@ -210,7 +219,7 @@ export function UnitActions({ unit, actions, moveTargets, note, finalNote }: Pro
       ) : null}
 
       {panel === "write_off" ? (
-        <form id="unit-action-panel" action={submit(writeOffUnit)} className={panelClass}>
+        <form id="unit-action-panel" onSubmit={submit(writeOffUnit)} className={panelClass}>
           {unitFields}
           <span className="font-semibold">Write off this unit?</span>
           <span className="text-label text-ink2">
