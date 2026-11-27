@@ -3,6 +3,10 @@ name: Migrate
 # Applies supabase/migrations to the hosted Supabase database whenever main changes. The script
 # is idempotent, so a push with no new migration is a quick no-op. It exits non-zero on any
 # failure, which fails this run and shows up as a red check on the commit.
+#
+# Until the owner adds the SUPABASE_DB_URL secret (docs/hosting.md, step 4) there is no database to
+# migrate: the run then skips with a notice and stays green, so main is not red for a missing
+# hosting step. A secret that is set but wrong still fails loudly.
 
 on:
   push:
@@ -26,15 +30,29 @@ jobs:
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     steps:
+      - name: Check secret
+        id: secret
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::notice title=Migrate skipped::SUPABASE_DB_URL is not set. Add it as a repository secret (docs/hosting.md, owner step 4); the next push to main, or Run workflow, then applies the migrations."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.secret.outputs.ready == 'true'
 
       - uses: actions/setup-node@v4
+        if: steps.secret.outputs.ready == 'true'
         with:
           node-version: 22
           cache: npm
 
       - name: Install
+        if: steps.secret.outputs.ready == 'true'
         run: npm ci
 
       - name: Apply migrations
+        if: steps.secret.outputs.ready == 'true'
         run: node scripts/migrate.mjs

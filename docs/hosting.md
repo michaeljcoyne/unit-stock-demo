@@ -74,8 +74,10 @@ Run it by hand with `SUPABASE_DB_URL=... npm run migrate`.
 - **Order of events on a merge.** CI and Migrate start together on the push to `main`. CI's `db`
   job has already run the same migrations on a Postgres 17 service for the pull request, so a
   migration that reaches `main` has been applied to a real Postgres before.
-- **Missing or wrong secret.** The script fails with "SUPABASE_DB_URL is not set" or "Could not
-  connect" and never prints the connection string.
+- **Missing secret.** Before step 4 the workflow skips with a "Migrate skipped" notice and stays green;
+  it applies everything on the first push or manual run after the secret exists.
+- **Wrong secret.** The script fails with "Could not connect" and never prints the connection string.
+  (Run by hand without the variable it says "SUPABASE_DB_URL is not set".)
 
 ## Nightly demo reset
 
