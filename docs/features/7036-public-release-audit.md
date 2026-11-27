@@ -5,7 +5,7 @@ Audit before the repository goes public, written up in `docs/public-release-chec
 found no secrets in the tree or in any commit. The build fleet's tooling (`.claude/skills/`) is no
 longer tracked and is ignored, `CLAUDE.md` is a pointer to `AGENTS.md`, and the code is MIT-licensed.
 Two history items are left for the owner: the fleet tooling in 3 old commits, and the owner's
-personal email as author on 17 commits. The checklist recommends a fresh public repo from filtered
+personal email as author on 17 commits. The owner chose a fresh public repo from filtered
 history.
 
 ## Files Changed
@@ -21,17 +21,17 @@ None.
 
 ## Rollout
 - who: owner
-  where: DevFleet project settings for unit-stock, **before this branch merges**
-  do: set `skills_in_repo` to `false`
+  where: DevFleet project settings for unit-stock, before this branch merges
+  do: set `skills_in_repo` to `false` (done 2026-11-27)
   check: a fresh worker spawn on a slot with no `.claude/skills/` starts
 - who: owner
-  where: GitHub, a fresh clone of the repository
-  do: choose option A, B or C in docs/public-release-checklist.md ("History"); for B or C run the git filter-repo rewrite it describes
-  check: `git log --all --format='%ae' | sort -u` shows no personal address, and `git log --all -- .claude` is empty
+  where: a fresh clone of `main` after this branch merges
+  do: run the `git filter-repo` rewrite in docs/public-release-checklist.md (owner step 2), create a new empty public GitHub repository and push to it; keep this repository private
+  check: in the new repository `git log --all --format='%ae' | sort -u` shows no personal address, and `git log --all -- .claude` is empty
 - who: owner
-  where: GitHub repository Settings
-  do: set visibility to Public (or create the new public repo), then turn on secret scanning and push protection
-  check: the repository page loads signed out
+  where: the new repository's GitHub Settings
+  do: turn on secret scanning and push protection, then post the repository URL on the audit task
+  check: the repository page and its Actions runs load signed out
 
 ## How to Access
 Read `docs/public-release-checklist.md`.
@@ -42,4 +42,5 @@ Read `docs/public-release-checklist.md`.
 - [x] What history still holds is listed, with options and a recommendation
 - [x] Grep for real names, emails, IPs, server paths, hostnames: clean outside the fleet tooling
 - [x] `LICENSE` (MIT) added
-- [x] Owner decision filed through the decisions inbox: (1) set `skills_in_repo=false` before merge, (2) "Ready to make public?" with the checklist results
+- [x] Owner decision filed through the decisions inbox (#3064): (1) set `skills_in_repo=false` before merge, (2) "Ready to make public?" with the checklist results
+- [x] Owner answered C: `skills_in_repo=false` set; filtered history goes to a new public repository after merge

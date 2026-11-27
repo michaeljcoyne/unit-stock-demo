@@ -23,7 +23,7 @@ had no licence, so nobody could reuse the code.
 ## Consequences
 - A contributor sees only the app and its own rules. Agents still find their instructions in
   `AGENTS.md`.
-- Older commits still contain the tooling; whether to rewrite history before going public is
-  recorded in `docs/public-release-checklist.md`.
+- Older commits still contain the tooling. The owner chose to keep this repository private and
+  publish a new repository from filtered history (`docs/public-release-checklist.md`, option C).
 - Nothing in the fleet re-adds the files: the sync proposes nothing, and a branch that adds them is
   refused. Removing them is still allowed.

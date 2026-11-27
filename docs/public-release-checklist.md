@@ -8,11 +8,11 @@ merges).
 |---|---|---|---|
 | 1 | Secrets in the working tree | **Clean** | None |
 | 2 | Secrets anywhere in git history | **Clean** | None |
-| 3 | Build-fleet tooling in the default branch | **Found** (`.claude/skills/`, 101 files) | Removed from the branch and ignored. Owner sets `skills_in_repo=false` before merge |
+| 3 | Build-fleet tooling in the default branch | **Found** (`.claude/skills/`, 101 files) | Removed from the branch and ignored. `skills_in_repo=false` set by the owner |
 | 4 | Build-fleet sections in `CLAUDE.md` | **Found** | Cut down to a pointer to `AGENTS.md` |
-| 5 | Build-fleet tooling in history | **Found** (3 commits) | Owner's call: see "History" below |
+| 5 | Build-fleet tooling in history | **Found** (3 commits) | Owner chose C: filtered history in a new public repo |
 | 6 | Real companies, people, emails in tree | **Clean** | None |
-| 7 | Real person's email in commit metadata | **Found** (17 commits) | Owner's call: see "History" below |
+| 7 | Real person's email in commit metadata | **Found** (17 commits) | Owner chose C: mailmapped in the new public repo |
 | 8 | IP addresses, server paths, internal hostnames in tree | **Clean** once 3 is done | None |
 | 9 | Licence | **Missing** | `LICENSE` (MIT) added |
 
@@ -42,8 +42,8 @@ repository. They describe the fleet, not this project: its servers, filesystem p
 projects and their domains, and its internal workflows. On this branch:
 
 - `.claude/skills/` is no longer tracked. That is safe only once the build fleet's project setting
-  `skills_in_repo` is `false` for this repository (owner step 1 below, **before this branch
-  merges**). With the setting, workers get the skills at start-up from outside the checkout, the
+  `skills_in_repo` is `false` for this repository (owner step 1 below, done before this branch
+  merged). With the setting, workers get the skills at start-up from outside the checkout, the
   fleet's skill sync stops proposing them, and its review gate refuses any branch that adds them
   back. Without it, the fleet reads the skills from the checkout and refuses to start a worker on a
   checkout that has none, which every checkout becomes once it updates to `main`.
@@ -85,6 +85,11 @@ Recommendation: **C**. It keeps the history, which is part of what the portfolio
 the only option that leaves nothing reachable. Nothing in the docs refers to a commit SHA, so the
 rewrite breaks no link.
 
+**Owner's answer (2026-11-27): C.** This private repository stays private and untouched. After this
+branch merges, the filtered history goes to a new public repository. Vercel and the Actions secrets
+are not connected yet, so nothing needs re-pointing: hosting (`docs/hosting.md`) is set up against
+the new repository.
+
 ## 6, 8. Names, emails, addresses
 
 Searched the tree and every added line in history for email addresses, IPv4 addresses, absolute
@@ -109,10 +114,20 @@ unit-stock authors" so that no real name is in the tree. The owner can put their
 
 ## Owner steps to go public
 
-1. **Before this branch merges:** in the build fleet's project settings for unit-stock, set
-   `skills_in_repo` to `false`. Check: a fresh worker starts on a checkout with no `.claude/skills/`.
-2. Decide A, B or C above. For B or C, run the rewrite from a fresh clone, not a working checkout.
-3. GitHub, Settings, General, Danger Zone: change visibility to **Public** (or create the new public
-   repo for C).
-4. After it is public, check that the Actions runs are visible, then turn on secret scanning and
-   push protection (Settings, Code security).
+1. **Done 2026-11-27, before merge:** `skills_in_repo` is `false` in the build fleet's project
+   settings for unit-stock, so workers start on a checkout with no `.claude/skills/`.
+2. **After this branch merges**, from a fresh clone of `main` (not a working checkout), write a
+   mailmap that maps the personal address to the GitHub `noreply` address, then:
+
+   ```bash
+   git clone --no-local <private repo> unit-stock-public && cd unit-stock-public
+   git filter-repo --invert-paths --path .claude --mailmap ../mailmap.txt
+   git log --all --format='%ae' | sort -u   # only noreply and worker addresses
+   git log --all --oneline -- .claude       # empty
+   ```
+
+3. Create the new **public** GitHub repository (empty: no README, licence or `.gitignore`), add it
+   as `origin` and push `main`. Post its URL on the task that carried this audit.
+4. Turn on secret scanning and push protection in the new repository (Settings, Code security),
+   then check that its Actions runs are visible signed out.
+5. Set up hosting against the new repository (`docs/hosting.md`).
