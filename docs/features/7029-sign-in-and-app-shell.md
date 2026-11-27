@@ -28,6 +28,10 @@ shell for each demo role at 1280 and 375 in light and dark.
 - `app/(app)/stock/page.tsx`: placeholder stock page (replaced by the stock list screen).
 - `test/auth.test.ts`, `test/login-actions.test.ts`: username mapping, demo usernames against the
   schema's check constraint, `safeNextPath`, header labels, and the sign-in/sign-out actions.
+- `test/demo-accounts.test.ts`: the demo usernames, password and emails in `lib/auth.ts` match the
+  ones `scripts/reset-demo.mjs` creates.
+- `scripts/reset-demo.mjs`, `supabase/seed.sql`, `docs/demo.md`: the demo accounts' emails move to
+  `<username>@staff.millbrook.invalid`, the same mapping the sign-in page uses.
 - `vitest.config.ts`: resolves `server-only` to its no-op build so server modules can be unit-tested.
 - `docs/design/README.md`: decisions made while building. `AGENTS.md`: sign-in and token notes.
 
@@ -36,9 +40,8 @@ None.
 
 ## Rollout
 - who: owner
-  where: Supabase dashboard, Authentication
-  do: nothing new beyond `docs/hosting.md` steps 1-2 and 5.3 (email provider on, sign-ups off, site URL). The demo users `demo_manager`, `demo_sales`, `demo_warehouse` (password `millbrook-demo`, in `lib/auth.ts`) are created by the seed and nightly reset task.
-  check: after the seed task runs, each "Try the demo as …" button on `/login` opens `/stock` with that role in the header.
+  where: project:unit-stock
+  do: only if a demo reset ran before this merge (it would have created `demo_*@example.com` users): in Supabase, Authentication → Users, delete those three users, which also removes their staff profiles, then run the reset (`reset-demo.yml` or `npm run reset-demo`). Otherwise the reset fails on the unique `staff_profiles.username` and rolls back. Nothing else is new beyond `docs/hosting.md` steps 1-2 and 5.3 (email provider on, sign-ups off, site URL). The reset creates `demo_manager`, `demo_sales`, `demo_warehouse` as `<username>@staff.millbrook.invalid` with the password in `lib/auth.ts` and `scripts/reset-demo.mjs`. To confirm: each "Try the demo as …" button on `/login` opens `/stock` with that role in the header. No typed check fits (the result is a signed-in page, and the site has no public URL yet), so the owner ticks this step.
 
 ## How to Access
 Open `/login` (any page redirects there when signed out). Press "Try the demo as Manager" (or Sales,

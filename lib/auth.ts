@@ -18,9 +18,10 @@ export const STAFF_ROLES: readonly StaffRole[] = ["manager", "sales", "warehouse
 
 /**
  * The public demo accounts, one per role. Public by design: the sign-in page offers them as
- * one-click buttons, and the nightly reset recreates them with this password.
+ * one-click buttons. `scripts/reset-demo.mjs` creates them with this password and these
+ * usernames; `test/demo-accounts.test.ts` keeps the two in step.
  */
-export const DEMO_PASSWORD = "millbrook-demo";
+export const DEMO_PASSWORD = "millbrook-demo-2026";
 
 export const DEMO_USERNAMES: Readonly<Record<StaffRole, string>> = {
   manager: "demo_manager",

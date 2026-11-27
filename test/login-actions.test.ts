@@ -93,7 +93,7 @@ describe("signIn as a demo user", () => {
     await expect(signIn(null, form({ demo: role, next: "/stock" }))).rejects.toThrow("REDIRECT /stock");
     expect(signInWithPassword).toHaveBeenCalledWith({
       email: `${username}@staff.millbrook.invalid`,
-      password: "millbrook-demo",
+      password: "millbrook-demo-2026",
     });
   });
 

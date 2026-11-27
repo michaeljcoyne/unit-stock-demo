@@ -9,11 +9,12 @@ Furniture Outlet**. Nothing here is real: every name, product and email is made 
 |---|---|---|---|---|
 | `demo_manager` | Dana Okafor | manager | all sites | everything, with cost and margin |
 | `demo_sales` | Tom Reid | sales | Millbrook | one site, no cost; reserve, release, sell |
-| `demo_warehouse` | Sam Patel | warehouse | all sites (Riverside Warehouse) | receive and move |
+| `demo_warehouse` | Sam Patel | warehouse | all sites; based at Riverside Warehouse, which the header shows | receive and move |
 
 All three share the password `millbrook-demo-2026`. It is public on purpose: the sign-in screen's
 "Try the demo as ..." buttons use these accounts. Each account's sign-in email is
-`<username>@example.com` (a reserved domain: no inbox exists); the app maps a username to it.
+`<username>@staff.millbrook.invalid` (`.invalid` is reserved: no inbox can exist); the app maps a
+username to it, for these accounts and for any other staff account.
 Sign-up is off, so these are the only accounts.
 
 ## Data
