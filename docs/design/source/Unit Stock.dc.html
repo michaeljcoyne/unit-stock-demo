@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0; background:#E9E7E2} a{color:oklch(0.48 0.12 255)} a:hover{color:oklch(0.40 0.12 255)}</style>
+</helmet>
+<div style="padding:80px; display:flex; flex-direction:column; gap:96px; font-family:'Hanken Grotesk', Helvetica, sans-serif; color:#1D1C1A">
+  <div style="display:flex; flex-direction:column; gap:8px; max-width:720px">
+    <span style="font-size:14px; color:#5F5C56">Millbrook Furniture Outlet · internal</span>
+    <h1 style="margin:0; font-size:56px; font-weight:600; letter-spacing:-0.03em; line-height:1">Unit Stock</h1>
+    <p style="margin:8px 0 0; font-size:18px; color:#5F5C56; text-wrap:pretty">Every frame is live. Click rows, try actions, type into the receive form. Open <a href="Unit Stock App.dc.html">Unit Stock App</a> for the full prototype.</p>
+  </div>
+
+  <section id="system" style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Tokens and components</h2>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">Tokens · light</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="tokens" theme="light" min-height="0" hint-size="1280px,900px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">Tokens · dark</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="tokens" theme="dark" min-height="0" hint-size="1280px,900px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">Components · light</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="components" theme="light" min-height="0" hint-size="1280px,900px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">Components · dark</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="components" theme="dark" min-height="0" hint-size="1280px,900px"></dc-import></div></div>
+    </div>
+  </section>
+
+  <section id="signin" style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Sign in</h2>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · light</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="signin" theme="light" min-height="800px" hint-size="1280px,800px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · dark</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="signin" theme="dark" min-height="800px" hint-size="1280px,800px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · light</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="signin" theme="light" min-height="812px" hint-size="375px,812px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · dark</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="signin" theme="dark" min-height="812px" hint-size="375px,812px"></dc-import></div></div>
+    </div>
+  </section>
+
+  <section id="list" style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Stock list</h2>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · light · Manager</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="manager" theme="light" min-height="800px" hint-size="1280px,800px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · dark · Manager</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="manager" theme="dark" min-height="800px" hint-size="1280px,800px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · light · Manager</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="manager" theme="light" min-height="812px" hint-size="375px,812px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · dark · Manager</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="manager" theme="dark" min-height="812px" hint-size="375px,812px"></dc-import></div></div>
+    </div>
+    <h3 style="margin:24px 0 0; font-size:18px; font-weight:600">Sales view · Millbrook only, no cost</h3>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · dark · Sales</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="sales" theme="dark" min-height="640px" hint-size="1280px,640px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · light · Sales</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="sales" theme="light" min-height="812px" hint-size="375px,812px"></dc-import></div></div>
+    </div>
+    <h3 style="margin:24px 0 0; font-size:18px; font-weight:600">Empty state</h3>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · light · Warehouse</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="warehouse" theme="light" query="chesterfield" min-height="640px" hint-size="1280px,640px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · dark · Warehouse</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="list" role="warehouse" theme="dark" query="chesterfield" min-height="812px" hint-size="375px,812px"></dc-import></div></div>
+    </div>
+  </section>
+
+  <section id="detail" style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Unit detail</h2>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · light · Manager</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="detail" role="manager" unit-sku="U-24-0187" theme="light" min-height="800px" hint-size="1280px,900px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · dark · Sales</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="detail" role="sales" unit-sku="U-24-0202" theme="dark" min-height="800px" hint-size="1280px,900px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · light · Warehouse</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="detail" role="warehouse" unit-sku="U-24-0412" theme="light" min-height="812px" hint-size="375px,1400px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · dark · Manager</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="detail" role="manager" unit-sku="U-24-0187" theme="dark" min-height="812px" hint-size="375px,1400px"></dc-import></div></div>
+    </div>
+  </section>
+
+  <section id="receive" style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-0.02em">Receive stock</h2>
+    <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · light · Warehouse</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="receive" role="warehouse" prefill="{{ true }}" theme="light" min-height="800px" hint-size="1280px,800px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">1280 · dark · Manager</span><div style="width:1280px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="receive" role="manager" prefill="{{ true }}" theme="dark" min-height="800px" hint-size="1280px,800px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · light · Warehouse</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="receive" role="warehouse" prefill="{{ true }}" theme="light" min-height="812px" hint-size="375px,1100px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-size:14px; color:#5F5C56">375 · dark · Manager</span><div style="width:375px; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08), 0 12px 40px rgba(0,0,0,.06)"><dc-import name="Unit Stock App" screen="receive" role="manager" theme="dark" min-height="812px" hint-size="375px,1100px"></dc-import></div></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+</body>
+</html>
