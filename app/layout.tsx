@@ -1,5 +1,19 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
+
+const uiFont = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ui",
+});
+
+const codeFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-code",
+});
 
 export const metadata: Metadata = {
   title: "Millbrook Furniture Outlet · Unit stock",
@@ -8,8 +22,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+    // The theme script sets data-theme before React hydrates, hence suppressHydrationWarning.
+    <html lang="en-GB" className={`${uiFont.variable} ${codeFont.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-bg text-ink">{children}</body>
     </html>
   );
 }

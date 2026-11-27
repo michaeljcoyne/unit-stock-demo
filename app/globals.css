@@ -1,25 +1,195 @@
 @import "tailwindcss";
 
-/* Placeholder colours only. The design tokens arrive with the approved design. */
+/*
+ * Design tokens from docs/design/tokens.md (owner-approved export v2). Components read only
+ * these custom properties, never a literal colour. Light is :root; dark applies under
+ * [data-theme="dark"], or with no stored choice when the system is dark.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --sunken: #f0eee9;
+  --ink: #1d1c1a;
+  --ink2: #5f5c56;
+  --ink3: #6f6b64;
+  --line: #e6e3dc;
+  --line2: #d5d1c8;
+
+  --accent: oklch(0.48 0.12 255);
+  --accent-ink: #ffffff;
+  --accent-soft: oklch(0.94 0.025 255);
+
+  --ok-bg: oklch(0.95 0.035 150);
+  --ok-fg: oklch(0.42 0.09 150);
+  --reserved-bg: oklch(0.95 0.045 80);
+  --reserved-fg: oklch(0.46 0.09 65);
+  --sold-bg: #eceae5;
+  --sold-fg: #55524c;
+  --off-bg: oklch(0.95 0.03 25);
+  --off-fg: oklch(0.48 0.13 25);
+
+  --neg: oklch(0.52 0.15 25);
+  --neg-ink: #ffffff;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/* The dark set; repeated in the media query below for a dark system with no stored choice. */
+[data-theme="dark"] {
+  --bg: #131312;
+  --surface: #1b1b19;
+  --sunken: #232321;
+  --ink: #eceae5;
+  --ink2: #a6a39c;
+  --ink3: #938f87;
+  --line: #2b2a27;
+  --line2: #3b3a36;
+
+  --accent: oklch(0.74 0.11 255);
+  --accent-ink: #10131a;
+  --accent-soft: oklch(0.3 0.05 255);
+
+  --ok-bg: oklch(0.3 0.05 150);
+  --ok-fg: oklch(0.83 0.1 150);
+  --reserved-bg: oklch(0.32 0.05 75);
+  --reserved-fg: oklch(0.86 0.1 80);
+  --sold-bg: #2b2a27;
+  --sold-fg: #b8b5ae;
+  --off-bg: oklch(0.3 0.06 25);
+  --off-fg: oklch(0.82 0.1 25);
+
+  --neg: oklch(0.72 0.14 25);
+  --neg-ink: #1a0f0d;
+
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --bg: #131312;
+    --surface: #1b1b19;
+    --sunken: #232321;
+    --ink: #eceae5;
+    --ink2: #a6a39c;
+    --ink3: #938f87;
+    --line: #2b2a27;
+    --line2: #3b3a36;
+
+    --accent: oklch(0.74 0.11 255);
+    --accent-ink: #10131a;
+    --accent-soft: oklch(0.3 0.05 255);
+
+    --ok-bg: oklch(0.3 0.05 150);
+    --ok-fg: oklch(0.83 0.1 150);
+    --reserved-bg: oklch(0.32 0.05 75);
+    --reserved-fg: oklch(0.86 0.1 80);
+    --sold-bg: #2b2a27;
+    --sold-fg: #b8b5ae;
+    --off-bg: oklch(0.3 0.06 25);
+    --off-fg: oklch(0.82 0.1 25);
+
+    --neg: oklch(0.72 0.14 25);
+    --neg-ink: #1a0f0d;
+
+    color-scheme: dark;
   }
 }
 
+/* Tokens as Tailwind utilities: bg-surface, text-ink2, border-line2, rounded-lg, text-title, wide:... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-fg: var(--ok-fg);
+  --color-reserved-bg: var(--reserved-bg);
+  --color-reserved-fg: var(--reserved-fg);
+  --color-sold-bg: var(--sold-bg);
+  --color-sold-fg: var(--sold-fg);
+  --color-off-bg: var(--off-bg);
+  --color-off-fg: var(--off-fg);
+  --color-neg: var(--neg);
+  --color-neg-ink: var(--neg-ink);
+
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+@theme {
+  --text-display: 36px;
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: 28px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: 16px;
+  --text-heading--line-height: 1.2;
+  --text-body: 14px;
+  --text-body--line-height: 1.45;
+  --text-label: 13px;
+  --text-label--line-height: 1.2;
+  --text-meta: 12px;
+  --text-meta--line-height: 1.2;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* The design switches layouts (table to cards, one header row to two) at 720px. */
+  --breakpoint-wide: 720px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+::placeholder {
+  color: var(--ink3);
+  opacity: 1;
+}
+
+/*
+ * Theme-dependent content without a hydration mismatch: the server cannot know the theme, so
+ * both variants render and CSS shows the one for the effective theme.
+ */
+.when-dark {
+  display: none;
+}
+[data-theme="dark"] .when-light {
+  display: none;
+}
+[data-theme="dark"] .when-dark {
+  display: contents;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .when-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .when-dark {
+    display: contents;
+  }
 }
