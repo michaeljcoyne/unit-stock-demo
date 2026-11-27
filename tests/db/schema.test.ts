@@ -59,7 +59,8 @@ afterAll(async () => {
 describe("harness", () => {
   it("applies the shim and migrations", async () => {
     const res = await t.db.query<{ name: string }>(
-      "select table_name as name from information_schema.tables where table_schema = 'public' order by 1",
+      `select table_name as name from information_schema.tables
+       where table_schema = 'public' and table_type = 'BASE TABLE' order by 1`,
     );
     expect(res.rows.map((r) => r.name)).toEqual(["sites", "staff_profiles", "unit_events", "units"]);
   });
