@@ -85,6 +85,16 @@ jobs:
             psql -v ON_ERROR_STOP=1 -q -d migrations_check -f "$f"
           done
 
+      # The script that applies migrations on merge, run twice on a fresh database: the second
+      # run must find everything applied.
+      - name: Migrate script
+        run: |
+          createdb migrate_script_check
+          psql -v ON_ERROR_STOP=1 -q -d migrate_script_check -f tests/db/auth-shim.sql
+          export SUPABASE_DB_URL=postgresql://postgres:postgres@localhost:5432/migrate_script_check
+          node scripts/migrate.mjs
+          node scripts/migrate.mjs | grep -q "Up to date"
+
       # Each test file creates and drops its own database on the service.
       - name: Database tests
         run: npm run test:db
