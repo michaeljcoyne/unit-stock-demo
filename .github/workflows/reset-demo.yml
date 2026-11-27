@@ -1,0 +1,77 @@
+name: Reset demo
+
+# Puts the hosted demo back to its starting state every night: the three demo accounts and the
+# seeded stock (scripts/reset-demo.mjs, supabase/seed.sql). It needs the owner's two repository
+# secrets from docs/hosting.md; without them it skips with a notice instead of failing, so a fresh
+# fork or a repo before the hosting steps stays green. If a real run fails, it opens (or comments
+# on) one issue titled "Nightly demo reset failed" with the run link.
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reset-demo
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    name: Reset demo data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      # Optional. Without it the project URL is read from the keys (docs/hosting.md).
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::notice title=Demo reset skipped::SUPABASE_DB_URL or SUPABASE_SERVICE_ROLE_KEY is not set. Add both as repository secrets (docs/hosting.md, owner step 4); the nightly run then resets the demo."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        if: steps.secrets.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Reset
+        if: steps.secrets.outputs.ready == 'true'
+        run: node scripts/reset-demo.mjs
+
+      - name: Report failure
+        if: failure() && steps.secrets.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Nightly demo reset failed"
+          number=$(gh issue list --state open --limit 100 --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          body="The demo reset failed: $RUN_URL"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --title "$title" --body "$body
+
+          The demo shows stale or half-reset data until a run succeeds. Fix the cause, then run Actions, Reset demo, Run workflow, and close this issue when it is green."
+          fi

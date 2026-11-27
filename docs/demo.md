@@ -1,0 +1,48 @@
+# Demo accounts and data
+
+The hosted demo at https://unit.tinkerage.dev runs on invented data for the fictional **Millbrook
+Furniture Outlet**. Nothing here is real: every name, product and email is made up.
+
+## Accounts
+
+| Username | Name | Role | Scope | What it shows |
+|---|---|---|---|---|
+| `demo_manager` | Dana Okafor | manager | all sites | everything, with cost and margin |
+| `demo_sales` | Tom Reid | sales | Millbrook | one site, no cost; reserve, release, sell |
+| `demo_warehouse` | Sam Patel | warehouse | all sites (Riverside Warehouse) | receive and move |
+
+All three share the password `millbrook-demo-2026`. It is public on purpose: the sign-in screen's
+"Try the demo as ..." buttons use these accounts. Each account's sign-in email is
+`<username>@example.com` (a reserved domain: no inbox exists); the app maps a username to it.
+Sign-up is off, so these are the only accounts.
+
+## Data
+
+`supabase/seed.sql` loads:
+
+- three sites: **Millbrook** and **Eastgate** (stores) and **Riverside Warehouse**;
+- 150 one-off units across Sofas, Chairs, Tables, Dining, Storage, Beds and Outdoor, in all four
+  conditions (new, ex-display, graded B, graded C), priced in whole pounds ending 99p and costed
+  at 45 to 70 percent of price (all stored as integer pence);
+- about four months of history: received (many at the warehouse, then moved to a store), marked
+  down, reserved, released, sold and written off, each by one of the demo accounts.
+
+The data is deterministic (no `random()`): unit 1 is always the same unit, with SKU `MB-000001`.
+Only the timestamps move, because they count back from the moment of loading.
+
+## Resetting
+
+`.github/workflows/reset-demo.yml` runs `scripts/reset-demo.mjs` every night at 03:00 UTC (and on
+demand). It makes sure the three accounts exist with the password above, empties the stock and its
+history, and reloads the seed, all in one transaction, so anything visitors did is gone by morning.
+Running it twice gives the same state (`tests/db/reset-demo.test.ts`). Setup and the two secrets it
+needs: [hosting.md](hosting.md).
+
+The reset is the one place that empties `unit_events`, which is append-only for everyone else
+([0002](decisions/0002-append-only-audit.md)). It does so with the database owner's rights, inside
+that one transaction, by switching the two guard triggers off and back on. It is for this invented
+data only.
+
+`supabase/seed.sql` refuses to load into stock that already has units. To load the seed by hand
+into an empty database, run it with `psql -f supabase/seed.sql`; to reset a populated one, use
+`npm run reset-demo`.

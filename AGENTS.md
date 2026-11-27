@@ -66,6 +66,7 @@ npm run lint        # ESLint
 npm test            # Vitest, once (database tests run in-process on PGlite)
 npm run test:db     # database tests only; set TEST_DATABASE_URL to run them on a real Postgres
 npm run migrate     # apply supabase/migrations to SUPABASE_DB_URL (CI does this on merge to main)
+npm run reset-demo  # empty the stock and reload supabase/seed.sql on the hosted demo (CI does this nightly)
 npm run build       # production build
 ```
 
@@ -77,6 +78,10 @@ service and runs the database tests against it.
 push to `main`, with `scripts/migrate.mjs` and the `SUPABASE_DB_URL` secret. Applied migration
 files are checksummed: editing one makes that run fail. Hosting setup and what each variable is
 for are in `docs/hosting.md`.
+
+`.github/workflows/reset-demo.yml` resets the demo every night: `scripts/reset-demo.mjs` ensures the three
+demo accounts and reloads `supabase/seed.sql` (`docs/demo.md`). It skips with a notice when the secrets
+are not set, and opens an issue when it fails.
 
 ## Environment
 

@@ -31,8 +31,9 @@ Do them in this order; step 5 needs the Vercel project from step 3.
      **Session pooler** string (Supabase: Connect, then Session pooler, port 5432). GitHub's
      runners only have IPv4, and the direct connection host is IPv6-only on the free tier. Do not
      use the Transaction pooler (port 6543): the migration script holds a session-level lock.
-   - `SUPABASE_SERVICE_ROLE_KEY`: Project Settings, API. Used only by the nightly reset job (task
-     T10). Nothing else reads it.
+   - `SUPABASE_SERVICE_ROLE_KEY`: Project Settings, API. Used only by the nightly reset job
+     (`.github/workflows/reset-demo.yml`), to create the demo accounts. Nothing else reads it.
+     Until both secrets exist the reset job skips with a notice and stays green.
 5. **Custom domain `unit.tinkerage.dev`.**
    1. Vercel project, Settings, Domains: add `unit.tinkerage.dev` for **Production**. Vercel shows
       the CNAME target to use.
@@ -53,7 +54,8 @@ to the new database. Check the run is green.
 | `NEXT_PUBLIC_SUPABASE_URL` | Vercel (Production, Preview), `.env.local` | The app, browser and server | No |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel (Production, Preview), `.env.local` | The app, browser and server | No (public by design) |
 | `SUPABASE_DB_URL` | GitHub Actions secret only | `scripts/migrate.mjs` in the Migrate workflow | **Yes** |
-| `SUPABASE_SERVICE_ROLE_KEY` | GitHub Actions secret only | The reset job (T10) | **Yes** |
+| `SUPABASE_SERVICE_ROLE_KEY` | GitHub Actions secret only | The nightly reset job (`scripts/reset-demo.mjs`) | **Yes** |
+| `SUPABASE_URL` | GitHub Actions variable (optional) | The reset job; only if the project URL cannot be read from the two secrets | No |
 
 ## Migrations on merge
 
@@ -74,3 +76,20 @@ Run it by hand with `SUPABASE_DB_URL=... npm run migrate`.
   migration that reaches `main` has been applied to a real Postgres before.
 - **Missing or wrong secret.** The script fails with "SUPABASE_DB_URL is not set" or "Could not
   connect" and never prints the connection string.
+
+## Nightly demo reset
+
+`.github/workflows/reset-demo.yml` runs at 03:00 UTC and on manual dispatch (Actions, Reset demo,
+Run workflow). It runs `scripts/reset-demo.mjs`, which creates the three demo accounts if they are
+missing (and resets their password if it drifted), then empties the stock and reloads
+`supabase/seed.sql`. Accounts and data: [demo.md](demo.md).
+
+- **Needs** `SUPABASE_DB_URL` and `SUPABASE_SERVICE_ROLE_KEY`. If either is missing the run ends
+  green with a "Demo reset skipped" notice. The project URL for the Auth admin API is read from the
+  service-role key's project reference, or from the database URL; if neither works (a key that is
+  not a JWT and a database URL that is not Supabase's), set a repository **variable** `SUPABASE_URL`
+  to `https://<project-ref>.supabase.co`.
+- **One transaction.** A failed reset rolls back to the previous data. A failed run opens one issue
+  titled "Nightly demo reset failed" with the run link, or comments on it if it is already open.
+  Close the issue once a run is green.
+- **Owner check.** After step 4, run it once by hand and sign in as a demo user.

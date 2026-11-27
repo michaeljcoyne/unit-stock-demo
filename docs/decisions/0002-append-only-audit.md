@@ -22,4 +22,7 @@ rewritten. Relying on app code to write history misses changes made any other wa
 ## Consequences
 - History is complete whichever path changed a unit, and cannot be edited through the API.
 - A superuser can still disable the triggers; that is outside what the app can do.
+- The nightly demo reset does exactly that: `scripts/reset-demo.mjs` disables the two guard triggers
+  inside one transaction, with the table owner's rights, to empty and reload invented demo data
+  (`docs/demo.md`). Real stock is never wiped this way.
 - One event per statement row means a combined change is labelled by its most significant part.
