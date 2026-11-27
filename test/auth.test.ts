@@ -66,8 +66,25 @@ describe("safeNextPath", () => {
     ["protocol-relative", "//evil.example"],
     ["backslash trick", "/\\evil.example"],
     ["absolute URL", "https://evil.example/stock"],
+    // URL parsing strips tab, LF and CR, so each of these resolves to //evil.example.
+    ["tab after the slash", "/\t/evil.example"],
+    ["newline after the slash", "/\n/evil.example"],
+    ["carriage return after the slash", "/\r/evil.example"],
+    ["decoded %09 from the query string", new URLSearchParams("next=/%09/evil.example").get("next")],
+    ["any other control character", "/stock\u0000"],
+    // Dot segments collapse these to //evil.example once resolved.
+    ["a dot segment before a double slash", "/.//evil.example"],
+    ["a parent segment before a double slash", "/a/..//evil.example"],
+    ["an encoded dot segment", "/%2e//evil.example"],
   ])("falls back to /stock when %s", (_name, next) => {
     expect(safeNextPath(next)).toBe("/stock");
+  });
+
+  it("returns only the path, query and hash of what it accepts", () => {
+    expect(safeNextPath("/units/12?tab=history#events")).toBe("/units/12?tab=history#events");
+    expect(new URL(safeNextPath("/./stock"), "https://outlet.example/login").origin).toBe(
+      "https://outlet.example",
+    );
   });
 });
 

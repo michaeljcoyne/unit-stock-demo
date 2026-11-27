@@ -45,15 +45,29 @@ export function isStaffRole(value: unknown): value is StaffRole {
   return typeof value === "string" && (STAFF_ROLES as readonly string[]).includes(value);
 }
 
+const NEXT_PATH_BASE = "http://next-path.invalid";
+
 /**
  * Where to go after signing in. Only same-site paths are allowed, so a crafted `?next=` link
- * cannot send someone to another site.
+ * cannot send someone to another site. Browsers drop tab, LF and CR while parsing (`/\t/x` is
+ * `//x`), so control characters are refused outright, and the path is resolved the way a browser
+ * would resolve it, then checked again: dot segments can collapse `/.//x` into `//x`.
  */
 export function safeNextPath(next: unknown, fallback = "/stock"): string {
-  if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//") || next.includes("\\")) {
+  if (typeof next !== "string" || !next.startsWith("/") || /[\u0000-\u001f\u007f\\]/.test(next)) {
     return fallback;
   }
-  return next;
+  let url: URL;
+  try {
+    url = new URL(next, NEXT_PATH_BASE);
+  } catch {
+    return fallback;
+  }
+  const path = url.pathname + url.search + url.hash;
+  if (url.origin !== NEXT_PATH_BASE || !path.startsWith("/") || path.startsWith("//")) {
+    return fallback;
+  }
+  return path;
 }
 
 export type StaffProfile = {
