@@ -24,10 +24,11 @@ const defaultSeed = fileURLToPath(new URL("../supabase/seed.sql", import.meta.ur
 const LOCK_KEY = 7_033_001;
 
 // Public by design: a portfolio demo whose accounts are reached by the "Try the demo" buttons.
-// Usernames, names, roles and sites are in supabase/seed.sql; the emails must match it.
+// Usernames, names, roles and sites are in supabase/seed.sql; the emails must match it. The app signs
+// in with the same password and maps a username to the same email (lib/auth.ts); a test checks both.
 export const DEMO_PASSWORD = "millbrook-demo-2026";
 export const DEMO_USERNAMES = ["demo_manager", "demo_sales", "demo_warehouse"];
-export const demoEmail = (username) => `${username}@example.com`;
+export const demoEmail = (username) => `${username}@staff.millbrook.invalid`;
 
 // Empties the stock and restarts the SKU numbering. Sites and staff profiles stay.
 const WIPE_STOCK_SQL = `

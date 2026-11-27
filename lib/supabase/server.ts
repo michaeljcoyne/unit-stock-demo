@@ -9,8 +9,10 @@ import { supabaseEnv } from "@/lib/env";
  * authorisation layer. Create one per request; do not share it between requests.
  */
 export async function createClient() {
-  const { url, anonKey } = supabaseEnv();
+  // Cookies first: during a build's prerender this is where a page turns out to be dynamic and
+  // stops, so a build without the Supabase settings (as in CI) never reaches the env check.
   const cookieStore = await cookies();
+  const { url, anonKey } = supabaseEnv();
 
   return createServerClient(url, anonKey, {
     cookies: {
@@ -24,7 +26,7 @@ export async function createClient() {
           }
         } catch {
           // Server components cannot set cookies. The session refresh in proxy.ts
-          // (added with sign-in) writes the refreshed cookies instead.
+          // writes the refreshed cookies instead.
         }
       },
     },

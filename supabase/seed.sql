@@ -36,9 +36,9 @@ begin
   insert into public.staff_profiles (user_id, username, display_name, role, site_id)
   select u.id, d.username, d.display_name, d.role, s.id
   from (values
-    ('demo_manager@example.com', 'demo_manager', 'Dana Okafor', 'manager', null),
-    ('demo_sales@example.com', 'demo_sales', 'Tom Reid', 'sales', 'MIL'),
-    ('demo_warehouse@example.com', 'demo_warehouse', 'Sam Patel', 'warehouse', 'RIV')
+    ('demo_manager@staff.millbrook.invalid', 'demo_manager', 'Dana Okafor', 'manager', null),
+    ('demo_sales@staff.millbrook.invalid', 'demo_sales', 'Tom Reid', 'sales', 'MIL'),
+    ('demo_warehouse@staff.millbrook.invalid', 'demo_warehouse', 'Sam Patel', 'warehouse', 'RIV')
   ) as d (email, username, display_name, role, site_code)
   join auth.users u on u.email = d.email
   left join public.sites s on s.code = d.site_code
