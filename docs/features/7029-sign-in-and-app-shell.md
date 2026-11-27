@@ -32,6 +32,8 @@ shell for each demo role at 1280 and 375 in light and dark.
   ones `scripts/reset-demo.mjs` creates.
 - `scripts/reset-demo.mjs`, `supabase/seed.sql`, `docs/demo.md`: the demo accounts' emails move to
   `<username>@staff.millbrook.invalid`, the same mapping the sign-in page uses.
+- `lib/supabase/server.ts`, `test/supabase-server.test.ts`: reads cookies before the Supabase
+  settings, so `npm run build` works without a `.env` (as in CI).
 - `vitest.config.ts`: resolves `server-only` to its no-op build so server modules can be unit-tested.
 - `docs/design/README.md`: decisions made while building. `AGENTS.md`: sign-in and token notes.
 
