@@ -42,7 +42,7 @@ real one.
 - **Tailwind CSS v4** for styling. The design tokens from `docs/design/tokens.md` live in
   `app/globals.css` (light, dark, and Tailwind `@theme` names such as `bg-surface`, `text-ink2`,
   `wide:`); components use those, never a literal colour.
-- **Vitest** for unit tests, **ESLint** (flat config, `eslint-config-next`) for linting.
+- **Vitest** for unit tests, **Playwright** (`e2e/`) for end-to-end specs against a deployment, **ESLint** (flat config, `eslint-config-next`) for linting.
 - **Vercel** for hosting and per-PR preview deploys; **GitHub Actions** for CI.
 
 ## Working rules
@@ -73,6 +73,7 @@ npm test            # Vitest, once (database tests run in-process on PGlite)
 npm run test:db     # database tests only; set TEST_DATABASE_URL to run them on a real Postgres
 npm run migrate     # apply supabase/migrations to SUPABASE_DB_URL (CI does this on merge to main)
 npm run reset-demo  # empty the stock and reload supabase/seed.sql on the hosted demo (CI does this nightly)
+npm run e2e         # Playwright specs in e2e/ against BASE_URL (default http://localhost:3000); --grep-invert @writes skips the data-changing ones
 npm run build       # production build
 ```
 

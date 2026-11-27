@@ -47,3 +47,20 @@ data only.
 `supabase/seed.sql` refuses to load into stock that already has units. To load the seed by hand
 into an empty database, run it with `psql -f supabase/seed.sql`; to reset a populated one, use
 `npm run reset-demo`.
+
+## End-to-end specs
+
+`e2e/` holds Playwright specs that sign in as each demo account (`e2e/roles.spec.ts`: sales sees no
+cost and has no reprice, warehouse can receive and move but not sell, manager sees cost) and change
+stock (`e2e/stock.spec.ts`: warehouse receives and moves a unit, manager reprices one and reads the
+event in its history). The specs that change data are tagged `@writes`; each books in its own unit
+(title starting "E2E") and touches only that, and the nightly reset removes it.
+
+`.github/workflows/e2e.yml` runs them on a Vercel preview when Vercel reports the deployment
+succeeded, with the preview URL as `BASE_URL`, and uploads the report as an artifact. A preview
+behind Deployment Protection needs the optional repository secret
+`VERCEL_AUTOMATION_BYPASS_SECRET` (the project's "Protection Bypass for Automation" value).
+
+By hand: `npx playwright install chromium`, then `BASE_URL=https://unit.tinkerage.dev npm run e2e`
+(add `-- --grep-invert @writes` to leave out the data-changing specs). Without `BASE_URL` they run
+against `http://localhost:3000`.
