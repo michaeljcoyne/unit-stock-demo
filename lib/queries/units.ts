@@ -23,6 +23,11 @@ export const CONDITION_LABELS: Readonly<Record<UnitCondition, string>> = {
   graded_c: "Graded C",
 };
 
+/** The label for a condition; an unknown value shows as stored. */
+export function conditionLabel(condition: string): string {
+  return condition in CONDITION_LABELS ? CONDITION_LABELS[condition as UnitCondition] : condition;
+}
+
 export const PAGE_SIZE = 25;
 const MAX_SEARCH_LENGTH = 60;
 

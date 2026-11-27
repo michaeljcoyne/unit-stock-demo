@@ -229,8 +229,16 @@ One line each, newest last: what the reference was silent on, and what was chose
 - Stock list paging: 25 units a page, newest first, with "1–25 of 40", Previous and Next under the list; shown only when there is more than one page. The reference draws no pagination.
 - Stock list with no units at all (nothing to filter): "No units yet", with no clear button.
 - Stock list filters apply as you change them (search after a 300ms pause) and live in the URL; the sales site select is shown locked to their site.
-- Stock list rows link to `/stock/<SKU>`; the unit detail screen is a later task.
+- Stock list rows link to `/stock/<SKU>`, the unit detail screen.
 - Receive stock: the form has no browser-side "required" checks, so the reference's red error line is what a bad submit shows; the server action returns the first wrong field in form order. Category and Condition, and Cost and Price, sit side by side from 720px and stack on a phone, as the 375px frame draws them. A refused submit keeps everything typed and chosen (the form submits by hand, because a function `action` makes React reset uncontrolled fields).
-- Receive stock after saving: opens `/stock/<SKU>`, the same link the list rows use; the unit detail screen is a later task, so until then it is a not-found page.
+- Receive stock after saving: opens `/stock/<SKU>`, the same link the list rows use.
 - Receive stock margin readout: percent of price to one decimal and the multiple of cost to two, as drawn (55.9%, 2.27×); with a zero price or cost the part that cannot be worked out is left out.
 - Receive stock errors the reference does not draw: a database refusal (US003 sales, US005 bad detail) or an unreachable database shows one plain sentence in the same red line.
+- Unit detail actions: Reprice and Write off show for In stock units only. The database's rulebook (`private.check_unit_action`) allows them only from `in_stock`; the reference also draws them for Reserved, and the database wins.
+- Unit detail has no Size fact, no write-off reason and no notes on history entries: the schema has no column for them (see "Differences" above). The write-off panel asks "Write off this unit?" in the Sell panel's style, with the loss line for managers.
+- History: a "received" event shows as two entries, "Priced at" above "Received at", with the same who and time; a release reads "Reservation released"; any other change reads "Details edited" with what changed; a change made with nobody signed in (seed, migration) reads "System".
+- History times are UK time (Europe/London) with three-letter months ("16 Sep 2026, 19:59"), whatever the server's zone.
+- A refused stock action shows one line of the receive form's red error text under the actions card, worded from the database's error code ("Sales staff can't reprice units.", "Can't sell a unit that is sold."). After an "invalid status" refusal the page refreshes to show the unit as it is now. A refused action keeps the panel open with what was chosen (the forms submit by hand, as the receive form does), and a panel whose action the refreshed unit no longer offers closes.
+- A successful action closes its panel; the status pill, price card and the new history entry show the result. No toast.
+- The open action's button keeps an accent outline (red for Write off) while its panel is open; the reprice hint says "Enter a price in pounds, like 649 or 649.99." for text it cannot read.
+- A SKU that does not exist, or a unit at another site for sales, shows "Unit not found" in the stock list's dashed empty-state panel, under the "← Stock" link. The back link shows at once and the rest of the page streams in, as the header does.
