@@ -24,7 +24,7 @@ export async function createClient() {
           }
         } catch {
           // Server components cannot set cookies. The session refresh in proxy.ts
-          // (added with sign-in) writes the refreshed cookies instead.
+          // writes the refreshed cookies instead.
         }
       },
     },
