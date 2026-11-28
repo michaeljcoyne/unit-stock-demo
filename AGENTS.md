@@ -43,6 +43,9 @@ real one.
   `app/globals.css` (light, dark, and Tailwind `@theme` names such as `bg-surface`, `text-ink2`,
   `wide:`); components use those, never a literal colour.
 - **Vitest** for unit tests, **Playwright** (`e2e/`) for end-to-end specs against a deployment, **ESLint** (flat config, `eslint-config-next`) for linting.
+- **Playwright trap:** `cacheComponents` keeps the previous route mounted but hidden after a client navigation, so
+  a page-wide `getByText`/`getByLabel` can match twice and strict mode fails. Scope page-content locators
+  with `view(page)` from `e2e/sign-in.ts` (the visible `main`); never switch `cacheComponents` off to pass.
 - **Vercel** for hosting and per-PR preview deploys; **GitHub Actions** for CI.
 
 ## Working rules
