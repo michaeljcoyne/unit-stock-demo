@@ -223,7 +223,7 @@ One line each, newest last: what the reference was silent on, and what was chose
 - Sign-in error for the demo buttons: the same red error text, placed under the three demo buttons rather than under the fields, so it sits next to what was pressed.
 - A failed sign-in keeps the typed username and clears the password.
 - Theme choice is kept in `localStorage` and applied by a small script in `<head>` before first paint (no flash); with nothing stored the theme follows the system.
-- Header while the session loads: the brand shows at once; nav, theme button and user stream in together a moment later (no skeleton, the gap is a few tens of milliseconds).
+- Header while the session loads: the brand shows at once; the nav, theme button, name and avatar stand as grey placeholders of the same size until they stream in (replaces "no skeleton": from London the wait is long enough to see).
 - Header scope line: managers read "All sites"; sales and warehouse read their own site's name from `sites` (the export's warehouse user shows "Riverside").
 - Stock list money: whole pounds show without pence (£649), anything else with them (£649.99): the database prices end in 99p, so most rows show pence.
 - Stock list paging: 25 units a page, newest first, with "1–25 of 40", Previous and Next under the list; shown only when there is more than one page. The reference draws no pagination.
@@ -243,3 +243,7 @@ One line each, newest last: what the reference was silent on, and what was chose
 - The open action's button keeps an accent outline (red for Write off) while its panel is open; the reprice hint says "Enter a price in pounds, like 649 or 649.99." for text it cannot read.
 - A SKU that does not exist, or a unit at another site for sales, shows "Unit not found" in the stock list's dashed empty-state panel, under the "← Stock" link. The back link shows at once and the rest of the page streams in, as the header does.
 - Every select draws one shared chevron (`select` rule in `app/globals.css`) instead of the browser arrow, which Firefox sets a few pixels from the border: 1rem from the right edge, in the muted text colour (dimmed when disabled), with 2.5rem right padding so long option text stays clear of it.
+- Loading (the reference draws none): the stock list and a unit's page show a skeleton in the shape of the screen, grey bars in `--line` on the same cards and borders, with the "Stock" heading and the "← Stock" link real. Eight rows (cards on a phone). A slow pulse, none under reduced motion.
+- Skeletons follow the last signed-in role (kept in `localStorage`, put on `<html data-role>` before first paint): cost and margin lines for managers, no Receive button or nav item for sales. Before any sign-in on that browser they take the warehouse's shape (Receive, no cost). Action buttons and history entries depend on the unit as well, so the skeleton draws three of each and what sits below them can move.
+- A filter or search change keeps the current rows on screen at 60% opacity, with a 3px indeterminate accent bar in the gap above them, until the new rows arrive. No skeleton, so the page does not flash. With reduced motion the bar stands still at full width.
+- Route changes cross-fade the page content in 150ms (opacity only); the header does not fade. None under reduced motion.

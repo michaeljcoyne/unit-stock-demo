@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useStockPending } from "@/components/stock-pending";
 import {
   CONDITION_LABELS,
   STATUS_LABELS,
@@ -32,7 +33,8 @@ function fromFilters(filters: UnitFilters) {
  * but not editable; row-level security limits what they see either way. The controls follow the
  * URL: when the search params change by any route (Back, a Clear link, the header's Stock link)
  * they are reset from `filters`, except the search box while it has focus, so typing is not
- * overwritten mid-debounce.
+ * overwritten mid-debounce. The URL update runs in the transition `StockPending` shares, so the
+ * results under the filters show it is loading.
  */
 export function StockFilters({
   filters,
@@ -45,6 +47,7 @@ export function StockFilters({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { startTransition } = useStockPending();
   const [values, setValues] = useState(() => fromFilters(filters));
   const incoming = fromFilters(filters);
   const incomingKey = JSON.stringify(incoming);
@@ -71,7 +74,7 @@ export function StockFilters({
       if (typeof value === "string" && value.trim() !== "") params.set(key, value.trim());
     }
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    startTransition(() => router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false }));
   }
 
   return (

@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BackToStock } from "@/components/back-to-stock";
+import { PageFade } from "@/components/page-fade";
+import { UnitDetailSkeleton } from "@/components/skeletons";
 import { StatusPill } from "@/components/status-pill";
 import { UnitActions } from "@/components/unit-actions";
 import { UnitHistory } from "@/components/unit-history";
@@ -116,11 +118,13 @@ async function UnitContent({ params }: { params: Promise<{ sku: string }> }) {
 
 export default function UnitPage({ params }: PageProps<"/stock/[sku]">) {
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 pt-5 pb-16">
-      <BackToStock />
-      <Suspense fallback={null}>
-        <UnitContent params={params} />
-      </Suspense>
-    </main>
+    <PageFade>
+      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 pt-5 pb-16">
+        <BackToStock />
+        <Suspense fallback={<UnitDetailSkeleton />}>
+          <UnitContent params={params} />
+        </Suspense>
+      </main>
+    </PageFade>
   );
 }

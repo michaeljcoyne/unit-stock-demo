@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { roleHintScript } from "@/lib/role-hint";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -22,10 +23,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // The theme script sets data-theme before React hydrates, hence suppressHydrationWarning.
+    // The head script sets data-theme and data-role before React hydrates, hence suppressHydrationWarning.
     <html lang="en-GB" className={`${uiFont.variable} ${codeFont.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + roleHintScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-ink">{children}</body>
     </html>

@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { PageFade } from "@/components/page-fade";
+import { StockListSkeleton } from "@/components/skeletons";
 import { StockFilters } from "@/components/stock-filters";
+import { StockPending, StockResults } from "@/components/stock-pending";
 import { StockTable } from "@/components/stock-table";
 import { requireStaff, type StaffProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -111,7 +114,7 @@ async function StockContent({ searchParams }: { searchParams: Promise<Record<str
   const filtered = hasActiveFilters(filters);
 
   return (
-    <>
+    <StockPending>
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-title font-semibold">Stock</h1>
@@ -126,24 +129,28 @@ async function StockContent({ searchParams }: { searchParams: Promise<Record<str
 
       <StockFilters filters={filters} sites={sites} lockedSite={lockedSite} />
 
-      {result.rows.length === 0 ? (
-        <EmptyState filters={filters} visible={visible} />
-      ) : (
-        <>
-          <StockTable rows={result.rows} showCost={showCost} />
-          <Pager filters={filters} page={result.page} pageCount={result.pageCount} total={result.total} />
-        </>
-      )}
-    </>
+      <StockResults>
+        {result.rows.length === 0 ? (
+          <EmptyState filters={filters} visible={visible} />
+        ) : (
+          <>
+            <StockTable rows={result.rows} showCost={showCost} />
+            <Pager filters={filters} page={result.page} pageCount={result.pageCount} total={result.total} />
+          </>
+        )}
+      </StockResults>
+    </StockPending>
   );
 }
 
 export default function StockPage({ searchParams }: PageProps<"/stock">) {
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-5 pt-7 pb-16">
-      <Suspense fallback={<h1 className="text-title font-semibold">Stock</h1>}>
-        <StockContent searchParams={searchParams} />
-      </Suspense>
-    </main>
+    <PageFade>
+      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-5 pt-7 pb-16">
+        <Suspense fallback={<StockListSkeleton />}>
+          <StockContent searchParams={searchParams} />
+        </Suspense>
+      </main>
+    </PageFade>
   );
 }
