@@ -242,3 +242,4 @@ One line each, newest last: what the reference was silent on, and what was chose
 - A successful action closes its panel; the status pill, price card and the new history entry show the result. No toast.
 - The open action's button keeps an accent outline (red for Write off) while its panel is open; the reprice hint says "Enter a price in pounds, like 649 or 649.99." for text it cannot read.
 - A SKU that does not exist, or a unit at another site for sales, shows "Unit not found" in the stock list's dashed empty-state panel, under the "← Stock" link. The back link shows at once and the rest of the page streams in, as the header does.
+- Every select draws one shared chevron (`select` rule in `app/globals.css`) instead of the browser arrow, which Firefox sets a few pixels from the border: 1rem from the right edge, in the muted text colour (dimmed when disabled), with 2.5rem right padding so long option text stays clear of it.

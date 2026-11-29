@@ -173,6 +173,39 @@ body {
 }
 
 /*
+ * Our own select arrow, so Firefox and Chromium match (the native one sits a few pixels from the
+ * border in Firefox). A chevron drawn from two gradient strokes in a theme token, 1rem from the
+ * right edge; the right padding keeps long option text from running under it. Unlayered, so it
+ * wins over the padding utilities on the controls.
+ */
+select {
+  --select-chevron: var(--ink2);
+  appearance: none;
+  padding-right: 2.5rem;
+  background-repeat: no-repeat;
+  background-size: 7px 7px;
+  background-position:
+    right calc(1rem + 7px) center,
+    right 1rem center;
+  background-image:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      var(--select-chevron) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.75px),
+      var(--select-chevron) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    );
+}
+select:disabled {
+  --select-chevron: color-mix(in srgb, var(--ink2) 45%, transparent);
+}
+
+/*
  * Theme-dependent content without a hydration mismatch: the server cannot know the theme, so
  * both variants render and CSS shows the one for the effective theme.
  */
