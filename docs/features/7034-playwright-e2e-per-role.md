@@ -19,7 +19,7 @@ unrun (see Acceptance Evidence).
 None.
 
 ## Rollout
-- who: owner / where: Vercel project settings and GitHub, repository secrets / do: only if previews sit behind Deployment Protection, add the project's "Protection Bypass for Automation" value as `VERCEL_AUTOMATION_BYPASS_SECRET` / check: the E2E workflow's run on a pull request's preview is green
+- who: owner / where: Vercel project settings and GitHub, repository secrets / do: only if previews sit behind Deployment Protection, add the project's "Protection Bypass for Automation" value as `VERCEL_AUTOMATION_BYPASS_SECRET` / check: the E2E workflow's run on a branch's preview is green
 
 ## How to Access
 `BASE_URL=https://unit.tinkerage.dev npm run e2e` after `npx playwright install chromium`.

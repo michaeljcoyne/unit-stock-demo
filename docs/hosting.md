@@ -19,7 +19,7 @@ Do them in this order; step 5 needs the Vercel project from step 3.
    - **Confirm email: off** (the demo's users are made up and have no inbox).
    - **Allow new users to sign up: off.** The demo accounts are created by the seed task, not by
      visitors.
-3. **Create the Vercel project** from the GitHub repository `michaeljcoyne/unit-stock`.
+3. **Create the Vercel project** from the GitHub repository `michaeljcoyne/unit-stock-demo`.
    - Framework: Next.js (detected). Function region: **London (`lhr1`)**.
    - Environment variables, for **Production and Preview**:
      `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase: Project Settings,
@@ -72,7 +72,7 @@ Run it by hand with `SUPABASE_DB_URL=... npm run migrate`.
 - **One run at a time.** A database advisory lock and the workflow's `concurrency` group stop two
   pushes from migrating at once.
 - **Order of events on a merge.** CI and Migrate start together on the push to `main`. CI's `db`
-  job has already run the same migrations on a Postgres 17 service for the pull request, so a
+  job has already run the same migrations on a Postgres 17 service for the branch, so a
   migration that reaches `main` has been applied to a real Postgres before.
 - **Missing secret.** Before step 4 the workflow skips with a "Migrate skipped" notice and stays green;
   it applies everything on the first push or manual run after the secret exists.

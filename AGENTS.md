@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Instructions for anyone, human or AI agent, changing this repository. Keep this file true: if you
-change a rule below, change it here in the same pull request.
+change a rule below, change it here in the same change.
 
 ## What this is
 
@@ -48,7 +48,7 @@ real one.
   with `view(page)` from `e2e/sign-in.ts` (the visible `main`); never switch `cacheComponents` off to pass.
   A Suspense fallback that duplicates a form (`/login`) is visible until the streamed copy replaces it, so a
   fill-then-submit can lose its input: sign in with `signInWithPassword` from the same file, which retries.
-- **Vercel** for hosting and per-PR preview deploys; **GitHub Actions** for CI.
+- **Vercel** for hosting and per-branch preview deploys; **GitHub Actions** for CI.
 
 ## Working rules
 
@@ -63,7 +63,7 @@ real one.
   (`docs/decisions/0003-rls-is-the-authorisation-layer.md`).
 - **No docker on the fleet.** Never run `supabase start`. Database tests run in-process or against
   the Postgres service in GitHub Actions.
-- **Small pull requests**, one concern each, with clear commit messages. CI must be green.
+- **Small branches**, one concern each, reviewed before they merge to `main`, with clear commit messages. CI must be green.
 - **Test on the preview.** Check a change on its Vercel preview deploy before asking for review.
 - **No design invention.** UI follows the owner-approved design in `docs/design/`. Where it is silent, decide in
   its spirit (same tokens, spacing and type, one accent) and add one line to "Decisions made while building"

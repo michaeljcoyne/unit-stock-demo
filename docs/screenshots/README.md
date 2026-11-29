@@ -5,10 +5,7 @@ preview, never from the design export (those are in [../design/frames/](../desig
 
 ## Status
 
-**Not captured yet.** They need a deployment with the Supabase and Vercel setup from
-[../hosting.md](../hosting.md) done, and the build fleet has no browser and could not reach that site
-when this was written. Take them once the demo is live, add the files here and put the README's
-"Screenshots" section images in place (the file names below are the ones to use).
+All 18 were taken from the live demo on 2026-11-29, after a Reset demo.
 
 ## What to capture
 
