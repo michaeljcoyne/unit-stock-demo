@@ -174,18 +174,18 @@ body {
 
 /*
  * Our own select arrow, so Firefox and Chromium match (the native one sits a few pixels from the
- * border in Firefox). A chevron drawn from two gradient strokes in a theme token, 1rem from the
- * right edge; the right padding keeps long option text from running under it. Unlayered, so it
- * wins over the padding utilities on the controls.
+ * border in Firefox). A small (10 x 5px) chevron drawn from two gradient strokes in the muted
+ * ink3 token, 1rem from the right edge; the right padding keeps long option text from running
+ * under it. Unlayered, so it wins over the padding utilities on the controls.
  */
 select {
-  --select-chevron: var(--ink2);
+  --select-chevron: var(--ink3);
   appearance: none;
   padding-right: 2.5rem;
   background-repeat: no-repeat;
-  background-size: 7px 7px;
+  background-size: 5px 5px;
   background-position:
-    right calc(1rem + 7px) center,
+    right calc(1rem + 5px) center,
     right 1rem center;
   background-image:
     linear-gradient(
@@ -202,7 +202,7 @@ select {
     );
 }
 select:disabled {
-  --select-chevron: color-mix(in srgb, var(--ink2) 45%, transparent);
+  --select-chevron: color-mix(in srgb, var(--ink3) 45%, transparent);
 }
 
 /*
