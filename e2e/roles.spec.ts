@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openFirstUnit, signInAs, view } from "./sign-in";
+import { openFirstUnit, signInAs, signInWithPassword, view } from "./sign-in";
 
 test.describe("sign in", () => {
   test("a signed-out visitor is sent to the sign-in page", async ({ page }) => {
@@ -10,19 +10,17 @@ test.describe("sign in", () => {
 
   test("a wrong password is refused with a message", async ({ page }) => {
     await page.goto("/login");
-    await view(page).getByLabel("Username").fill("demo_manager");
-    await view(page).getByLabel("Password").fill("not-the-password");
-    await view(page).getByRole("button", { name: "Sign in", exact: true }).click();
-    await expect(view(page).getByText("Wrong username or password.")).toBeVisible();
+    await signInWithPassword(page, "demo_manager", "not-the-password", () =>
+      expect(view(page).getByText("Wrong username or password.")).toBeVisible({ timeout: 3000 }),
+    );
     await expect(page).toHaveURL(/\/login/);
   });
 
   test("the demo accounts' username and password work", async ({ page }) => {
     await page.goto("/login");
-    await view(page).getByLabel("Username").fill("demo_manager");
-    await view(page).getByLabel("Password").fill("millbrook-demo-2026");
-    await view(page).getByRole("button", { name: "Sign in", exact: true }).click();
-    await expect(view(page).getByRole("heading", { name: "Stock", level: 1 })).toBeVisible();
+    await signInWithPassword(page, "demo_manager", "millbrook-demo-2026", () =>
+      expect(view(page).getByRole("heading", { name: "Stock", level: 1 })).toBeVisible({ timeout: 3000 }),
+    );
   });
 
   test("signing out ends the session", async ({ page }) => {

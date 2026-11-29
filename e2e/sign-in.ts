@@ -13,6 +13,27 @@ export function view(page: Page) {
   return page.locator("main").filter({ visible: true });
 }
 
+/**
+ * Types a username and password on `/login`, submits, and waits for `outcome` to hold. Right after
+ * `goto("/login")` the page holds two forms: the Suspense fallback and the streamed copy, which React
+ * swaps in a moment later. A fill into the fallback is lost with it and the `required` fields of the new
+ * form are empty, so no sign-in is sent. The whole fill-submit-assert runs under `toPass()` and starts
+ * again against whichever form is there.
+ */
+export async function signInWithPassword(
+  page: Page,
+  username: string,
+  password: string,
+  outcome: () => Promise<void>,
+) {
+  await expect(async () => {
+    await view(page).getByLabel("Username").fill(username);
+    await view(page).getByLabel("Password").fill(password);
+    await view(page).getByRole("button", { name: "Sign in", exact: true }).click();
+    await outcome();
+  }).toPass({ timeout: 20_000 });
+}
+
 /** Signs in with the sign-in page's one-click demo button and waits for the stock list. */
 export async function signInAs(page: Page, role: Role) {
   await page.goto("/login");

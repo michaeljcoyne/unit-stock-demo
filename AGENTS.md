@@ -46,6 +46,8 @@ real one.
 - **Playwright trap:** `cacheComponents` keeps the previous route mounted but hidden after a client navigation, so
   a page-wide `getByText`/`getByLabel` can match twice and strict mode fails. Scope page-content locators
   with `view(page)` from `e2e/sign-in.ts` (the visible `main`); never switch `cacheComponents` off to pass.
+  A Suspense fallback that duplicates a form (`/login`) is visible until the streamed copy replaces it, so a
+  fill-then-submit can lose its input: sign in with `signInWithPassword` from the same file, which retries.
 - **Vercel** for hosting and per-PR preview deploys; **GitHub Actions** for CI.
 
 ## Working rules
