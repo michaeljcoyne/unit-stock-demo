@@ -19,9 +19,21 @@ The password is public on purpose and the data resets every night ([docs/demo.md
 
 ## Screenshots
 
-Light and dark, desktop (1280px) and phone (375px), one per screen, in
-[docs/screenshots/](docs/screenshots/README.md). The owner-approved designs they follow are in
+Taken from the live demo. Light and dark, desktop (1280px) and phone (375px), one per screen; all 18
+are in [docs/screenshots/](docs/screenshots/README.md). The owner-approved designs they follow are in
 [docs/design/](docs/design/README.md).
+
+The manager's stock list, light, and a unit's detail and history, dark:
+
+<img src="docs/screenshots/list-light-desktop.png" alt="Stock list as the manager, light theme, desktop" width="100%">
+
+<img src="docs/screenshots/detail-dark-desktop.png" alt="Unit detail with its history, dark theme, desktop" width="100%">
+
+The same list as `demo_sales` sees it (no cost column), and the phone layout of the detail screen:
+
+<img src="docs/screenshots/list-sales-light-desktop.png" alt="Stock list as sales, light theme, desktop, no cost column" width="100%">
+
+<img src="docs/screenshots/detail-light-phone.png" alt="Unit detail, light theme, phone" width="320">
 
 ## Architecture
 
@@ -106,9 +118,9 @@ npm run build       # production build
 
 ## CI and deploy
 
-- **Pull requests** run `.github/workflows/ci.yml`: install, typecheck, lint, test and build, plus the
-  database tests on Postgres 17.
-- **Vercel** builds a preview for every pull request. When it succeeds, `.github/workflows/e2e.yml` runs
+- **Every push** to `main` or a `dev/**` branch runs `.github/workflows/ci.yml`: install, typecheck,
+  lint, test and build, plus the database tests on Postgres 17.
+- **Vercel** builds a preview for every branch push. When it succeeds, `.github/workflows/e2e.yml` runs
   the Playwright specs against that preview.
 - **Merging to `main`** deploys production on Vercel, and `.github/workflows/migrate.yml` applies new
   migrations to the hosted database. Applied migrations are checksummed: editing one fails the run.
@@ -116,11 +128,12 @@ npm run build       # production build
 
 ## How this was built
 
-Most of this repository was written by AI agents working through a task queue, one small pull request
-at a time, with a reviewer checking each before merge. [AGENTS.md](AGENTS.md) holds the rules they
+Most of this repository was written by AI agents working through a task queue, one small branch
+at a time, each reviewed before it merged to `main`. [AGENTS.md](AGENTS.md) holds the rules they
 worked under.
 
-<!-- BUILD-STATS -->
+Built overnight in 7 h 47 m (26 Nov 2026, 20:23 to 27 Nov, 04:10 UK time): 15 tasks, 426 automated
+tests, each change checked by a separate AI reviewer before it merged.
 
 ## More
 
