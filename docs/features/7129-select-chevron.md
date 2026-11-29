@@ -6,7 +6,7 @@ every browser. One `select` rule in `app/globals.css`; no component changed.
 
 ## Files Changed
 - `app/globals.css`: `appearance: none`, `padding-right: 2.5rem`, and a chevron built from two gradient
-  strokes 1rem from the right edge in `--ink2` (45% of it when `:disabled`). The rule is unlayered, so it
+  strokes 1rem from the right edge in `--ink3` (45% of it when `:disabled`). The rule is unlayered, so it
   wins over the `px-*` utilities on the controls; background colour, focus ring and disabled styles are untouched.
 - `test/select-style.test.ts`: pins the rule.
 - `docs/design/README.md`: one line under "Decisions made while building".
