@@ -158,6 +158,13 @@
   --breakpoint-wide: 720px;
 }
 
+/*
+ * Loading skeletons only: the role the head script read from the last sign-in (lib/role-hint.ts), so
+ * a placeholder takes the shape that role will see (as-manager:block, as-sales:hidden).
+ */
+@custom-variant as-manager (&:where([data-role="manager"] *));
+@custom-variant as-sales (&:where([data-role="sales"] *));
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -224,5 +231,66 @@ select:disabled {
   }
   :root:not([data-theme="light"]) .when-dark {
     display: contents;
+  }
+}
+
+/*
+ * Pending filters: an indeterminate bar slides along the top edge of the results. With reduced motion
+ * it stands still at full width.
+ */
+@keyframes pending-slide {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 250%;
+  }
+}
+.pending-bar {
+  animation: pending-slide 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pending-bar {
+    width: 100%;
+    animation: none;
+  }
+}
+
+/*
+ * Route change: the page's content cross-fades in 150ms (components/page-fade.tsx). Opacity only, no
+ * slide or scale; the header is outside the fade and stays put. Clicks pass through the overlay, and
+ * reduced motion swaps at once.
+ */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+/* The rest of the page (header, background) swaps at once: the browser's own root fade is off. */
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-fade) {
+  animation: 150ms ease-out both page-fade-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 150ms ease-in both page-fade-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

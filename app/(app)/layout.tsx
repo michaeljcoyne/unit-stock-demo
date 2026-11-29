@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { signOut } from "@/app/login/actions";
 import { Nav } from "@/components/nav";
+import { RoleHint } from "@/components/role-hint";
+import { HeaderSessionSkeleton } from "@/components/skeletons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { initials, requireStaff, ROLE_LABELS, scopeLabel } from "@/lib/auth";
 
@@ -23,6 +25,7 @@ async function HeaderSession() {
 
   return (
     <>
+      <RoleHint role={staff.role} />
       <Nav canReceive={staff.role !== "sales"} />
       <div className="flex shrink-0 items-center gap-3">
         <ThemeToggle compact />
@@ -56,7 +59,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex min-h-[60px] max-w-[1200px] flex-wrap items-center gap-x-5 gap-y-2 px-5 py-2.5">
           <Brand />
-          <Suspense fallback={null}>
+          <Suspense fallback={<HeaderSessionSkeleton />}>
             <HeaderSession />
           </Suspense>
         </div>
