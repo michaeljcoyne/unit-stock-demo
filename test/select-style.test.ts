@@ -12,7 +12,7 @@ describe("select arrow", () => {
   });
 
   it("takes the chevron colour from a theme token and dims it when disabled", () => {
-    expect(css).toMatch(/select \{[^}]*--select-chevron: var\(--ink2\)/);
+    expect(css).toMatch(/select \{[^}]*--select-chevron: var\(--ink3\)/);
     expect(css).toMatch(/select:disabled \{[^}]*--select-chevron: color-mix\(/);
   });
 });
