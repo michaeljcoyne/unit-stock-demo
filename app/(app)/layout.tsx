@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { signOut } from "@/app/login/actions";
 import { Nav } from "@/components/nav";
@@ -8,13 +9,19 @@ import { initials, requireStaff, ROLE_LABELS, scopeLabel } from "@/lib/auth";
 
 function Brand() {
   return (
-    <div className="mr-auto flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+    <Link
+      href="/stock"
+      aria-label="Unit Stock, go to the stock list"
+      className="mr-auto flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    >
       <span aria-hidden className="size-3 rounded-[3px] bg-accent" />
-      <span className="text-[15px] font-bold tracking-[-0.01em]">Unit Stock</span>
+      <span className="text-[15px] font-bold tracking-[-0.01em]">
+        Unit Stock
+      </span>
       <span className="hidden border-l border-line pl-2.5 text-label text-ink3 wide:inline">
         Millbrook Furniture Outlet
       </span>
-    </div>
+    </Link>
   );
 }
 
@@ -37,7 +44,9 @@ async function HeaderSession() {
             className="flex cursor-pointer items-center gap-2.5 text-right"
           >
             <span className="hidden flex-col leading-[1.2] wide:flex">
-              <span className="text-label font-medium">{staff.displayName}</span>
+              <span className="text-label font-medium">
+                {staff.displayName}
+              </span>
               <span className="text-meta text-ink3">
                 {role} · {scopeLabel(staff)}
               </span>
