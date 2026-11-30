@@ -1,6 +1,7 @@
 # Task #7130 — Loading states: skeleton placeholders, filter pending feedback and a short page fade
 
 ## Summary
+
 Every page waits on Supabase in London, and the wait used to show almost nothing. Now:
 
 - **Skeletons** in the shape of the real content: the stock list (heading row, the filter toolbar,
@@ -18,15 +19,14 @@ Every page waits on Supabase in London, and the wait used to show almost nothing
 - **Filter and search pending state:** the URL update runs in a transition shared, through context,
   by the filters and the results under them. While it is pending the current rows stay up at 60%
   opacity, `aria-busy`, with a 3px indeterminate accent bar above them. No skeleton, so no flash.
-- **Page fade:** each page is wrapped in React's `<ViewTransition>` with a 150ms opacity-only
-  cross-fade. The browser's own root fade is off, so the header does not fade. Next 16.3 removed
-  `experimental.viewTransition`: view transitions work on 16.4 with no config, including for routes
-  that `cacheComponents` brings back from the hidden cache. Reduced motion turns off every
-  view-transition animation, the pulse, the bar's slide and the opacity transition.
+- **Page fade: removed 2026-11-30.** A 150ms `<ViewTransition>` cross-fade between pages shipped with
+  this task and was taken out after the owner found it glitchy on phones. Pages now swap at once. Reduced
+  motion still turns off the pulse, the bar's slide and the opacity transition.
 
 The action buttons (`unit-actions.tsx`, `receive-form.tsx`) are unchanged, as the task asked.
 
 ## Screenshots
+
 Attached to the task. `e2e/loading.spec.ts` captured them on the branch preview, holding back the
 page's data request with a Playwright `route` delay, in light and dark at 1280 and 375:
 `skeleton-stock-*`, `skeleton-unit-*` (MB-000001) and `filter-pending-*`. The header placeholder
@@ -34,11 +34,11 @@ only shows on a full page load (the layout persists across client navigations), 
 from a local page that renders it.
 
 ## Files Changed
+
 - `components/skeletons.tsx`: `StockListSkeleton`, `UnitDetailSkeleton`, `HeaderSessionSkeleton`.
 - `components/stock-pending.tsx`: `StockPending` (shared transition), `StockResults` (dim, bar,
   `aria-busy`), `useStockPending`.
 - `components/stock-filters.tsx`: `router.replace` runs in the shared transition.
-- `components/page-fade.tsx`: the `<ViewTransition>` wrapper for each page.
 - `components/role-hint.tsx`, `lib/role-hint.ts`: the role hint and its head script.
 - `app/(app)/stock/page.tsx`, `app/(app)/stock/[sku]/page.tsx`, `app/(app)/stock/receive/page.tsx`,
   `app/(app)/layout.tsx`, `app/layout.tsx`: the fallbacks, the fade and the hint wired in.
@@ -53,16 +53,20 @@ from a local page that renders it.
   updated.
 
 ## Migration Notes
+
 None.
 
 ## Rollout
+
 None needed.
 
 ## How to Access
+
 Sign in as any demo role. Open `/stock`, change a filter, then open a unit. On a fast connection the
 skeletons may only flash; Chrome DevTools "Slow 4G" makes them easy to see.
 
 ## Acceptance Evidence
+
 - [x] Screenshots of the /stock and /stock/MB-000001 skeletons and the mid-filter state, light and
       dark, desktop and phone: taken by the E2E run on the branch preview (attached).
 - [x] No layout shift when content replaces the skeleton. The spec measures each anchor in the

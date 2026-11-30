@@ -257,40 +257,20 @@ select:disabled {
 }
 
 /*
- * Route change: the page's content cross-fades in 150ms (components/page-fade.tsx). Opacity only, no
- * slide or scale; the header is outside the fade and stays put. Clicks pass through the overlay, and
- * reduced motion swaps at once.
+ * Loading skeletons appear only when a load is slow: invisible for 300ms, then a 150ms fade in. A fast
+ * navigation goes straight from the old page to the new one with no grey flash (components/skeletons.tsx).
  */
-@keyframes page-fade-in {
-  from {
-    opacity: 0;
-  }
+.skeleton-delay {
+  opacity: 0;
+  animation: skeleton-appear 150ms ease-out 300ms forwards;
 }
-@keyframes page-fade-out {
+@keyframes skeleton-appear {
   to {
-    opacity: 0;
+    opacity: 1;
   }
-}
-::view-transition {
-  pointer-events: none;
-}
-/* The rest of the page (header, background) swaps at once: the browser's own root fade is off. */
-::view-transition-old(root) {
-  display: none;
-}
-::view-transition-new(root) {
-  animation: none;
-}
-::view-transition-old(.page-fade) {
-  animation: 150ms ease-out both page-fade-out;
-}
-::view-transition-new(.page-fade) {
-  animation: 150ms ease-in both page-fade-in;
 }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  .skeleton-delay {
+    animation-duration: 1ms;
   }
 }
