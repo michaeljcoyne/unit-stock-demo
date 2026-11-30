@@ -269,8 +269,10 @@ select:disabled {
     opacity: 1;
   }
 }
+/* Reduced motion: no animation at all (e2e/loading.spec.ts checks none runs), so the skeleton shows at once. */
 @media (prefers-reduced-motion: reduce) {
   .skeleton-delay {
-    animation-duration: 1ms;
+    opacity: 1;
+    animation: none;
   }
 }
