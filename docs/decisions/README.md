@@ -10,6 +10,7 @@ later one replaces it and says so.
 | [0002](0002-append-only-audit.md) | Every unit change is recorded in an append-only history, written by a trigger | accepted |
 | [0003](0003-rls-is-the-authorisation-layer.md) | Row-level security is the authorisation layer; cost and history are read through views | accepted |
 | [0004](0004-build-tooling-outside-the-repo.md) | Build-fleet tooling is not committed; the code is MIT-licensed | accepted |
+| [0005](0005-security-response-headers.md) | Security response headers on every route; the CSP is frame-ancestors only | accepted |
 
 Smaller choices made while building the screens, where the design reference was silent, are one line
 each in [../design/README.md](../design/README.md) under "Decisions made while building".
