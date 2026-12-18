@@ -1,20 +1,8 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { codeFont, uiFont } from "@/lib/fonts";
 import { roleHintScript } from "@/lib/role-hint";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
-
-const uiFont = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-ui",
-});
-
-const codeFont = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-code",
-});
 
 export const metadata: Metadata = {
   title: "Millbrook Furniture Outlet · Unit stock",
