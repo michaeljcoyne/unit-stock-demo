@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { StockListSkeleton } from "@/components/skeletons";
@@ -15,6 +16,8 @@ import {
   parseUnitFilters,
   type UnitFilters,
 } from "@/lib/queries/units";
+
+export const metadata: Metadata = { title: "Stock · Unit Stock" };
 
 const buttonClass =
   "inline-flex h-11 items-center justify-center rounded-md px-4 font-semibold whitespace-nowrap";

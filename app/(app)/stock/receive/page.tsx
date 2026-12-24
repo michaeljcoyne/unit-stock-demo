@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ReceiveForm } from "@/components/receive-form";
 import { requireStaff } from "@/lib/auth";
 import { listSites } from "@/lib/queries/units";
 import { createClient } from "@/lib/supabase/server";
 import { SALES_REFUSED } from "@/lib/validation/receive";
+
+export const metadata: Metadata = { title: "Receive stock · Unit Stock" };
 
 async function ReceiveContent() {
   const staff = await requireStaff();
