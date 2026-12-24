@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BackToStock } from "@/components/back-to-stock";
@@ -21,6 +22,13 @@ import {
 } from "@/lib/unit-actions";
 import { describeHistory, formatDate } from "@/lib/unit-history";
 import { SKU_PATTERN } from "@/lib/validation/unit";
+
+/** Titles the tab from the address alone, with no database read. */
+export async function generateMetadata({ params }: PageProps<"/stock/[sku]">): Promise<Metadata> {
+  const { sku } = await params;
+  // An address that is not a SKU shows "Unit not found", so it keeps the site's default title.
+  return SKU_PATTERN.test(sku) ? { title: `${sku} · Unit Stock` } : {};
+}
 
 function PriceCard({ unit }: { unit: UnitDetail }) {
   const cost = unit.costPence;
