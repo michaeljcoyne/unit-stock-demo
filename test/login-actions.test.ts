@@ -115,9 +115,9 @@ describe("signIn as a demo user", () => {
 });
 
 describe("signOut", () => {
-  it("ends the session and goes to /login", async () => {
+  it("ends only this browser's session and goes to /login", async () => {
     signOutMock.mockResolvedValue({ error: null });
     await expect(signOut()).rejects.toThrow("REDIRECT /login");
-    expect(signOutMock).toHaveBeenCalledOnce();
+    expect(signOutMock).toHaveBeenCalledExactlyOnceWith({ scope: "local" });
   });
 });

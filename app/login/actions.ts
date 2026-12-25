@@ -62,6 +62,7 @@ export async function signIn(_previous: SignInState, formData: FormData): Promis
 
 export async function signOut(): Promise<void> {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // The demo accounts are shared: the default "global" scope would sign out every other visitor on this one.
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/login");
 }
