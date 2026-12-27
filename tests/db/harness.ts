@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import pg from "pg";
 
 // Database harness for schema and RLS tests. Each call to createTestDb() starts a fresh database,
@@ -60,7 +61,7 @@ async function applySchema(db: Db): Promise<void> {
 }
 
 async function openPglite(): Promise<{ db: Db; close: () => Promise<void> }> {
-  const lite = new PGlite();
+  const lite = new PGlite({ extensions: { pgcrypto } });
   await lite.waitReady;
   const db: Db = {
     query: (sql, params) => lite.query(sql, params),

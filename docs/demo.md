@@ -17,6 +17,11 @@ All three share the password `millbrook-demo-2026`. It is public on purpose: the
 username to it, for these accounts and for any other staff account.
 Sign-up is off, so these are the only accounts.
 
+A visitor cannot change the password or email of these accounts: a trigger on `auth.users` refuses
+it ([0006](decisions/0006-demo-accounts-are-locked-by-a-trigger.md)). To change the documented
+password, add a migration that replaces the trigger's function, in the same change as `lib/auth.ts`
+and `scripts/reset-demo.mjs`.
+
 ## Data
 
 `supabase/seed.sql` loads:

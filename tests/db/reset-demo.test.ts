@@ -20,10 +20,14 @@ const client = {
   },
 };
 
-// Stands in for the Auth admin API: the shim's auth.users has only id and email.
-const ensureUsers = async (users: { email: string }[]) => {
-  for (const { email } of users) {
-    await t.db.query("insert into auth.users (email) values ($1) on conflict (email) do nothing", [email]);
+// Stands in for the Auth admin API: creates each user, or writes a fresh hash of the password.
+const ensureUsers = async (users: { email: string; password: string }[]) => {
+  for (const { email, password } of users) {
+    await t.db.query(
+      `insert into auth.users (email, encrypted_password) values ($1, extensions.crypt($2, extensions.gen_salt('bf', 4)))
+       on conflict (email) do update set encrypted_password = excluded.encrypted_password`,
+      [email, password],
+    );
   }
 };
 
