@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { applyMigrations } from "../../scripts/migrate.mjs";
 import { DB_SETUP_TIMEOUT_MS } from "./harness";
@@ -34,7 +35,7 @@ async function recorded() {
 }
 
 beforeEach(async () => {
-  lite = new PGlite();
+  lite = new PGlite({ extensions: { pgcrypto } });
   await lite.waitReady;
   dir = await mkdtemp(`${tmpdir()}/migrate-test-`);
   lines.length = 0;

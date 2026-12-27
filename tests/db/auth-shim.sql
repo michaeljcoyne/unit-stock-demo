@@ -16,11 +16,16 @@ end;
 $$;
 
 create schema if not exists auth;
+create schema if not exists extensions;
 
 create table if not exists auth.users (
   id uuid primary key default gen_random_uuid(),
   email text unique,
-  created_at timestamptz not null default now()
+  encrypted_password varchar(255),
+  email_change varchar(255),
+  last_sign_in_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz
 );
 
 -- Same contract as Supabase: the signed-in user's id from the request's JWT claims, else null.
